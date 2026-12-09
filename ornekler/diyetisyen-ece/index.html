@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dyt. Ece Sağlam — Demo | Rotaweb</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root { --bg:#fbfcf7; --fg:#1f2d1f; --muted:#5f6d5c; --accent:#3f8f4f; --accent-ink:#fff; --card:#fff; --line:#e3e9dc; --radius:14px; --font-head:"DM Serif Display",serif; --font-body:"Manrope",sans-serif; }
+  .brand { font-size:24px; font-weight:400; } .brand span { color:var(--accent); font-style:italic; }
+  .hero { padding:48px 0 90px; }
+  .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .hero h1 { font-size:clamp(44px,6vw,78px); font-weight:400; line-height:1.02; } .hero h1 i { color:var(--accent); }
+  .plate { position:relative; } .plate img { width:100%; aspect-ratio:1; border-radius:50%; box-shadow:0 30px 70px rgba(31,45,31,.18); animation:float 6s ease-in-out infinite; }
+  @keyframes float { 50% { transform:translateY(-12px) rotate(3deg); } }
+  .badge { position:absolute; background:#fff; border-radius:16px; padding:14px 18px; box-shadow:0 16px 36px rgba(31,45,31,.12); font-size:14px; } .badge b { display:block; font-size:22px; color:var(--accent); }
+  .b1 { left:-10px; top:14%; } .b2 { right:0; bottom:10%; }
+  .bmi { background:var(--card); border:1px solid var(--line); border-radius:28px; padding:40px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+  .bmi output { display:block; font-family:var(--font-head); font-size:72px; line-height:1; color:var(--accent); }
+  .bmi input[type=range] { width:100%; accent-color:var(--accent); }
+  .pkg { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:32px; transition:border-color .2s, transform .2s; } .pkg:hover { border-color:var(--accent); transform:translateY(-4px); }
+  .pkg .p { font-family:var(--font-head); font-size:42px; margin:10px 0; } .pkg ul { list-style:none; display:grid; gap:10px; margin:18px 0 26px; } .pkg li::before { content:"●"; color:var(--accent); font-size:10px; margin-right:10px; vertical-align:middle; }
+  .pkg.hl { background:var(--fg); color:#fff; border-color:var(--fg); } .pkg.hl .muted { color:#b9c6b5; }
+  .recipe { position:relative; border-radius:24px; overflow:hidden; aspect-ratio:4/3; } .recipe img { width:100%; height:100%; transition:transform .6s; } .recipe:hover img { transform:scale(1.06); }
+  .recipe .cap { position:absolute; left:16px; right:16px; bottom:16px; background:rgba(255,255,255,.94); border-radius:14px; padding:14px 16px; }
+  @media (max-width:860px){ .hero-grid, .bmi { grid-template-columns:1fr; } .bmi { padding:28px; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Bu bir <b>Rotaweb</b> demo sitesidir. İşletmeniz için benzerini yaptırın → <a href="../../#iletisim">Teklif al</a></div>
+<header><nav class="wrap nav">
+  <a class="brand" href="#">Ece <span>Sağlam</span></a>
+  <ul><li><a href="#hesapla">VKİ hesapla</a></li><li><a href="#paketler">Paketler</a></li><li><a href="#tarifler">Tarifler</a></li></ul>
+  <a class="btn btn-accent" href="#paketler">Online randevu</a>
+</nav></header>
+
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">Diyetisyen · Online &amp; yüz yüze</span>
+    <h1>Yasaklarla değil, <i>dengeyle</i> zayıfla.</h1>
+    <p class="lead" style="margin:22px 0 32px">Kişiye özel beslenme programları, haftalık takip ve sürdürülebilir alışkanlıklar. Aç kalmadan, sevdiklerinden vazgeçmeden.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-accent" href="#paketler">Ücretsiz ön görüşme</a><a class="btn btn-line" href="#hesapla">VKİ'mi hesapla</a></div>
+  </div>
+  <div class="plate">
+    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&q=70&auto=format&fit=crop" alt="Sağlıklı salata kasesi">
+    <div class="badge b1"><b>2.500+</b>Danışan</div>
+    <div class="badge b2"><b>-8,4 kg</b>3 aylık ortalama</div>
+  </div>
+</div></section>
+
+<section id="hesapla" style="padding-top:0"><div class="wrap"><div class="bmi">
+  <div><span class="eyebrow">Hızlı hesaplama</span><h2 class="h2">Vücut kitle indeksiniz</h2>
+    <label class="field" style="margin-top:20px">Boy: <span id="hv">170</span> cm<input type="range" id="h" min="140" max="210" value="170"></label>
+    <label class="field" style="margin-top:14px">Kilo: <span id="wv">70</span> kg<input type="range" id="w" min="40" max="160" value="70"></label>
+  </div>
+  <div class="center"><output id="bmi">24,2</output><p id="cat" style="font-weight:700;margin-top:8px">Normal</p><p class="muted" style="font-size:14px;margin-top:8px">VKİ yalnızca genel bir göstergedir; kişisel değerlendirme için görüşelim.</p></div>
+</div></div></section>
+
+<section id="paketler" style="padding-top:0"><div class="wrap">
+  <div class="center" style="margin-bottom:40px"><span class="eyebrow">Paketler</span><h2 class="h2">Size uygun programı seçin</h2></div>
+  <div class="grid g3">
+    <div class="pkg"><h3>Tek Seans</h3><div class="p">₺1.200</div><p class="muted">Analiz ve kişisel program</p><ul><li>Vücut analizi</li><li>1 aylık beslenme planı</li></ul><a class="btn btn-line" href="#">Seç</a></div>
+    <div class="pkg hl"><h3>3 Aylık Dönüşüm</h3><div class="p">₺7.900</div><p class="muted">En çok tercih edilen</p><ul><li>Haftalık online kontrol</li><li>Sınırsız WhatsApp desteği</li><li>Tarif kitabı</li></ul><a class="btn btn-accent" href="#">Seç</a></div>
+    <div class="pkg"><h3>Sporcu Beslenmesi</h3><div class="p">₺4.500</div><p class="muted">Performans odaklı</p><ul><li>Antrenmana göre plan</li><li>Takviye danışmanlığı</li></ul><a class="btn btn-line" href="#">Seç</a></div>
+  </div>
+</div></section>
+
+<section id="tarifler" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow">Blog</span><h2 class="h2" style="margin-bottom:28px">Haftanın sağlıklı tarifleri</h2>
+  <div class="grid g2">
+    <a class="recipe" href="#"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900&q=70&auto=format&fit=crop" alt="Kahvaltı tabağı" loading="lazy"><div class="cap"><b>Proteinli kahvaltı tabağı</b><p class="muted" style="font-size:14px">10 dk · 420 kcal</p></div></a>
+    <a class="recipe" href="#"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&q=70&auto=format&fit=crop" alt="Salata kasesi" loading="lazy"><div class="cap"><b>Nohutlu Akdeniz kasesi</b><p class="muted" style="font-size:14px">15 dk · 510 kcal</p></div></a>
+  </div>
+</div></section>
+<footer class="demo-foot"><div class="wrap"><span>© Dyt. Ece Sağlam — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+<script>
+  const h=document.getElementById('h'), w=document.getElementById('w');
+  const upd=()=>{ document.getElementById('hv').textContent=h.value; document.getElementById('wv').textContent=w.value;
+    const b=w.value/((h.value/100)**2); document.getElementById('bmi').textContent=b.toFixed(1).replace('.',',');
+    document.getElementById('cat').textContent = b<18.5?'Zayıf':b<25?'Normal':b<30?'Fazla kilolu':'Obez'; };
+  h.oninput=w.oninput=upd; upd();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Şifa Tıp Merkezi — Demo | Rotaweb</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root { --bg:#f3f6fc; --fg:#0b1f44; --muted:#5a6a88; --accent:#2557e8; --accent-ink:#fff; --card:#fff; --line:#e1e7f3; --radius:12px; --font-head:"Sora",sans-serif; --font-body:"Inter",sans-serif; }
+  .alert { background:#e8f0ff; color:var(--accent); font-size:14px; text-align:center; padding:10px; font-weight:500; }
+  header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+  .brand .p { width:34px; height:34px; background:var(--accent); border-radius:9px; position:relative; } .brand .p::before, .brand .p::after { content:""; position:absolute; background:#fff; border-radius:2px; left:50%; top:50%; transform:translate(-50%,-50%); } .brand .p::before { width:16px; height:5px; } .brand .p::after { width:5px; height:16px; }
+  .hero { background:linear-gradient(110deg, #0b1f44 40%, rgba(11,31,68,.55)), url(https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1800&q=70&auto=format&fit=crop) center/cover; color:#fff; padding:110px 0 160px; }
+  .hero h1 { font-size:clamp(38px,5.4vw,62px); font-weight:700; max-width:680px; margin-bottom:18px; }
+  .hero p { color:#c4d0ea; max-width:540px; font-size:17px; }
+  .quick { margin-top:-90px; position:relative; z-index:2; display:grid; grid-template-columns:repeat(4,1fr); gap:0; background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 24px 60px rgba(11,31,68,.12); }
+  .quick a { padding:30px 26px; border-right:1px solid var(--line); transition:background .2s; display:block; } .quick a:last-child { border:0; background:var(--accent); color:#fff; } .quick a:last-child p { color:#dbe5ff; }
+  .quick a:not(:last-child):hover { background:#f6f9ff; } .quick h3 { font-size:17px; margin:12px 0 4px; } .quick p { font-size:14px; color:var(--muted); }
+  .dep { display:flex; gap:16px; align-items:center; padding:20px; background:#fff; border-radius:14px; border:1px solid var(--line); transition:border-color .2s, transform .2s; }
+  .dep:hover { border-color:var(--accent); transform:translateX(4px); } .dep .i { width:46px; height:46px; border-radius:12px; background:#eef3ff; color:var(--accent); display:grid; place-items:center; flex:none; font-weight:700; }
+  .doc { background:#fff; border-radius:18px; overflow:hidden; border:1px solid var(--line); }
+  .doc .av { aspect-ratio:1; display:grid; place-items:center; font:700 54px var(--font-head); color:#fff; }
+  .doc .card-body p { font-size:14px; color:var(--muted); }
+  .doc .tag { display:inline-block; margin-top:12px; font-size:12px; font-weight:600; color:var(--accent); background:#eef3ff; padding:5px 10px; border-radius:999px; }
+  .ins { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:28px; } .ins span { padding:12px 22px; background:#fff; border:1px solid var(--line); border-radius:999px; font-weight:600; color:var(--muted); }
+  @media (max-width:900px){ .quick { grid-template-columns:1fr 1fr; } .quick a { border-bottom:1px solid var(--line); } }
+  @media (max-width:640px){ .quick { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Bu bir <b>Rotaweb</b> demo sitesidir. İşletmeniz için benzerini yaptırın → <a href="../../#iletisim">Teklif al</a></div>
+<div class="alert">7/24 Acil Servis: 0850 000 00 00 · Tüm özel sağlık sigortalarıyla anlaşmalıyız</div>
+<header><nav class="wrap nav">
+  <a class="brand" href="#"><span class="p"></span>Şifa Tıp Merkezi</a>
+  <ul><li><a href="#bolumler">Bölümler</a></li><li><a href="#hekimler">Hekimlerimiz</a></li><li><a href="#sigorta">Sigortalar</a></li></ul>
+  <a class="btn btn-accent" href="#bolumler">Randevu al</a>
+</nav></header>
+
+<section class="hero"><div class="wrap">
+  <span class="eyebrow" style="color:#8fb0ff">Uluslararası akreditasyonlu sağlık kuruluşu</span>
+  <h1>Sağlığınız için, ihtiyacınız olan her uzmanlık bir arada.</h1>
+  <p>28 branşta 85 uzman hekim, son teknoloji görüntüleme ve aynı gün sonuç veren laboratuvar.</p>
+</div></section>
+
+<div class="wrap"><div class="quick">
+  <a href="#bolumler"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2557e8" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Online randevu</h3><p>Hekiminizi seçin, saniyeler içinde randevu alın.</p></a>
+  <a href="#"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2557e8" stroke-width="2"><path d="M9 3h6v4H9zM5 7h14v14H5z"/><path d="M9 13h6M9 17h4"/></svg><h3>Tahlil sonuçları</h3><p>Sonuçlarınıza TC kimlik ile erişin.</p></a>
+  <a href="#"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2557e8" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><h3>Görüntülü görüşme</h3><p>Evden çıkmadan doktorunuzla görüşün.</p></a>
+  <a href="#"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><h3>Acil: 0850 000 00 00</h3><p>7 gün 24 saat yanınızdayız.</p></a>
+</div></div>
+
+<section id="bolumler"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap"><div><span class="eyebrow">Tıbbi bölümler</span><h2 class="h2">28 branşta uzman kadro</h2></div><a class="btn btn-line" href="#">Tüm bölümler</a></div>
+  <div class="grid g3" style="margin-top:36px">
+    <a class="dep" href="#"><span class="i">♥</span><div><h3 style="font-size:17px">Kardiyoloji</h3><p class="muted" style="font-size:14px">Kalp ve damar hastalıkları</p></div></a>
+    <a class="dep" href="#"><span class="i">◎</span><div><h3 style="font-size:17px">Göz Hastalıkları</h3><p class="muted" style="font-size:14px">Lazer ve katarakt cerrahisi</p></div></a>
+    <a class="dep" href="#"><span class="i">✚</span><div><h3 style="font-size:17px">Ortopedi</h3><p class="muted" style="font-size:14px">Spor yaralanmaları, protez</p></div></a>
+    <a class="dep" href="#"><span class="i">☺</span><div><h3 style="font-size:17px">Çocuk Sağlığı</h3><p class="muted" style="font-size:14px">0-18 yaş takip ve aşı</p></div></a>
+    <a class="dep" href="#"><span class="i">⚕</span><div><h3 style="font-size:17px">Dahiliye</h3><p class="muted" style="font-size:14px">Check-up ve iç hastalıklar</p></div></a>
+    <a class="dep" href="#"><span class="i">✿</span><div><h3 style="font-size:17px">Kadın Doğum</h3><p class="muted" style="font-size:14px">Gebelik takibi, tüp bebek</p></div></a>
+  </div>
+</div></section>
+
+<section id="hekimler" style="background:#fff"><div class="wrap">
+  <div class="center"><span class="eyebrow">Hekimlerimiz</span><h2 class="h2">Alanında uzman doktorlar</h2></div>
+  <div class="grid g4" style="margin-top:40px">
+    <div class="doc"><div class="av" style="background:linear-gradient(150deg,#2557e8,#6a8dff)">MA</div><div class="card-body"><h3 style="font-size:17px">Prof. Dr. Murat Aydın</h3><p>Kardiyoloji</p><span class="tag">Randevu: Yarın</span></div></div>
+    <div class="doc"><div class="av" style="background:linear-gradient(150deg,#0b1f44,#3b5791)">SE</div><div class="card-body"><h3 style="font-size:17px">Doç. Dr. Selin Erdem</h3><p>Göz Hastalıkları</p><span class="tag">Randevu: Bugün</span></div></div>
+    <div class="doc"><div class="av" style="background:linear-gradient(150deg,#1a8fb8,#59c3e6)">KÖ</div><div class="card-body"><h3 style="font-size:17px">Uzm. Dr. Kerem Öz</h3><p>Ortopedi</p><span class="tag">Randevu: Cuma</span></div></div>
+    <div class="doc"><div class="av" style="background:linear-gradient(150deg,#6d4ae0,#a08bff)">NT</div><div class="card-body"><h3 style="font-size:17px">Uzm. Dr. Nil Tan</h3><p>Çocuk Sağlığı</p><span class="tag">Randevu: Bugün</span></div></div>
+  </div>
+</div></section>
+
+<section id="sigorta"><div class="wrap center">
+  <span class="eyebrow">Anlaşmalı kurumlar</span><h2 class="h2">Sigortanız geçerli</h2><p class="lead">SGK ve tüm özel sağlık sigortalarıyla anlaşmalıyız.</p>
+  <div class="ins"><span>SGK</span><span>Özel Sigorta A</span><span>Özel Sigorta B</span><span>Tamamlayıcı Sağlık</span><span>Kurumsal Anlaşmalar</span></div>
+</div></section>
+<footer class="demo-foot"><div class="wrap"><span>© Şifa Tıp Merkezi — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+</body>
+</html>

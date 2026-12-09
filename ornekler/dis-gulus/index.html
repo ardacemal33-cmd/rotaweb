@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gülüş Estetik Diş — Demo | Rotaweb</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root { --bg:#f7f5ff; --fg:#1d1640; --muted:#615a85; --accent:#6c4cf5; --accent-ink:#fff; --card:#fff; --line:#e6e1fb; --radius:999px; --font-head:"Bricolage Grotesque",sans-serif; --font-body:"Figtree",sans-serif; }
+  .brand { font-size:24px; } .brand b { color:var(--accent); }
+  .hero { padding:36px 0 80px; }
+  .hero-card { background:var(--fg); color:#fff; border-radius:40px; padding:64px; display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; position:relative; overflow:hidden; }
+  .hero-card::before { content:""; position:absolute; width:520px; height:520px; border-radius:50%; background:radial-gradient(circle, rgba(108,76,245,.55), transparent 65%); right:-120px; top:-160px; }
+  .hero-card > * { position:relative; }
+  .hero h1 { font-size:clamp(42px,6vw,78px); line-height:1; letter-spacing:-.03em; }
+  .hero h1 em { font-style:normal; background:linear-gradient(90deg,#b8a6ff,#ffd0f0); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p { color:#c9c2ee; font-size:18px; margin:20px 0 32px; max-width:480px; }
+  .hero img { border-radius:28px; aspect-ratio:4/5; width:100%; }
+  .chip { display:inline-flex; gap:8px; align-items:center; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); padding:8px 14px; border-radius:999px; font-size:14px; margin-bottom:22px; }
+  .ba { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .ba div { border-radius:24px; aspect-ratio:1; position:relative; overflow:hidden; } .ba span { position:absolute; left:16px; top:16px; background:#fff; color:var(--fg); font-weight:600; font-size:13px; padding:6px 12px; border-radius:999px; }
+  .tr { background:var(--card); border:1px solid var(--line); border-radius:28px; padding:30px; display:flex; flex-direction:column; gap:14px; transition:transform .25s, box-shadow .25s; }
+  .tr:hover { transform:translateY(-6px) rotate(-.6deg); box-shadow:0 22px 50px rgba(29,22,64,.10); }
+  .tr .pr { font-family:var(--font-head); font-size:30px; } .tr .pr small { font-size:14px; color:var(--muted); font-family:var(--font-body); }
+  .tr .ic { width:52px; height:52px; border-radius:16px; background:#efeaff; color:var(--accent); display:grid; place-items:center; font-size:24px; }
+  .wa { position:fixed; right:22px; bottom:22px; background:#25d366; color:#fff; width:58px; height:58px; border-radius:50%; display:grid; place-items:center; box-shadow:0 12px 30px rgba(0,0,0,.2); z-index:20; transition:transform .2s; } .wa:hover { transform:scale(1.08); }
+  .rv { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px; }
+  .rv article { flex:0 0 min(340px, 82%); scroll-snap-align:start; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:26px; }
+  @media (max-width:900px){ .hero-card { grid-template-columns:1fr; padding:36px 26px; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Bu bir <b>Rotaweb</b> demo sitesidir. İşletmeniz için benzerini yaptırın → <a href="../../#iletisim">Teklif al</a></div>
+<header><nav class="wrap nav">
+  <a class="brand" href="#">gülüş<b>.</b>estetik</a>
+  <ul><li><a href="#tedaviler">Tedaviler</a></li><li><a href="#oncesonra">Süreç</a></li><li><a href="#yorumlar">Yorumlar</a></li></ul>
+  <a class="btn btn-accent" href="#tedaviler">Gülüş analizi</a>
+</nav></header>
+
+<section class="hero"><div class="wrap"><div class="hero-card">
+  <div>
+    <span class="chip">✦ Dijital gülüş tasarımı ile önizleme</span>
+    <h1>Hayalinizdeki gülüşü <em>önceden görün.</em></h1>
+    <p>Tedaviye başlamadan, 3D gülüş tasarımıyla sonucunuzu ekranda görün. Hollywood gülüşü, şeffaf plak ve lamina veneer.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-accent" href="#tedaviler">Ücretsiz gülüş analizi</a><a class="btn btn-line" href="#oncesonra">Nasıl çalışır?</a></div>
+  </div>
+  <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=800&q=70&auto=format&fit=crop" alt="Şeffaf plak kullanan gülümseyen kişi">
+</div></div></section>
+
+<section id="tedaviler" style="padding-top:0"><div class="wrap">
+  <div class="center" style="margin-bottom:40px"><span class="eyebrow">Estetik tedaviler</span><h2 class="h2">Şeffaf fiyatlar, net sonuçlar</h2></div>
+  <div class="grid g3">
+    <div class="tr"><span class="ic">✧</span><h3>Lamina Veneer</h3><p class="muted">0,3 mm porselen yapraklarla doğal ve kalıcı beyazlık.</p><div class="pr">₺9.500 <small>/ diş'ten başlayan</small></div></div>
+    <div class="tr"><span class="ic">◌</span><h3>Şeffaf Plak</h3><p class="muted">Görünmez plaklarla 6-18 ayda düzgün dişler.</p><div class="pr">₺65.000 <small>'den başlayan</small></div></div>
+    <div class="tr"><span class="ic">☀</span><h3>Ofis Tipi Beyazlatma</h3><p class="muted">Tek seansta 60 dakikada belirgin beyazlık.</p><div class="pr">₺6.000 <small>/ seans</small></div></div>
+  </div>
+</div></section>
+
+<section id="oncesonra" style="padding-top:0"><div class="wrap split">
+  <div class="ba" style="grid-template-columns:1fr"><div style="aspect-ratio:5/4;background:url(https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=900&q=70&auto=format&fit=crop) center/cover"><span>Dijital analiz</span></div></div>
+  <div><span class="eyebrow">Nasıl çalışır?</span><h2 class="h2">Dijital gülüş tasarımı</h2>
+    <ol style="list-style:none;display:grid;gap:18px;margin-top:22px">
+      <li style="display:flex;gap:16px"><b style="flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center">1</b><div><b>Fotoğraf ve 3D tarama</b><p class="muted">Ölçü kaşığı yok; ağız içi tarayıcıyla 5 dakikada dijital model.</p></div></li>
+      <li style="display:flex;gap:16px"><b style="flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center">2</b><div><b>Ekranda önizleme</b><p class="muted">Yeni gülüşünüzü yüzünüzle birlikte görün, birlikte düzenleyelim.</p></div></li>
+      <li style="display:flex;gap:16px"><b style="flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center">3</b><div><b>Ağızda deneme</b><p class="muted">Kalıcı tedaviden önce geçici prova ile sonucu hissedin.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="yorumlar" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow">Hasta yorumları · 4,9 ★ (860 yorum)</span><h2 class="h2" style="margin-bottom:28px">Gülüşleri onlar anlatsın</h2>
+  <div class="rv">
+    <article><p>“3D tasarımda gördüğüm gülüşün birebir aynısına kavuştum. Ekip inanılmaz ilgili.”</p><p class="muted" style="margin-top:14px">— Melis K., lamina veneer</p></article>
+    <article><p>“Şeffaf plağı kimse fark etmedi bile. 9 ayda dişlerim düzeldi.”</p><p class="muted" style="margin-top:14px">— Onur T., şeffaf plak</p></article>
+    <article><p>“Tek seansta bu kadar fark beklemiyordum, düğünümden önce harika oldu.”</p><p class="muted" style="margin-top:14px">— Selin A., beyazlatma</p></article>
+    <article><p>“Fiyatları en baştan net söylediler, sürpriz yoktu.”</p><p class="muted" style="margin-top:14px">— Kaan D., implant</p></article>
+  </div>
+</div></section>
+<a class="wa" href="#" aria-label="WhatsApp ile yazın"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
+<footer class="demo-foot"><div class="wrap"><span>© Gülüş Estetik Diş — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+</body>
+</html>

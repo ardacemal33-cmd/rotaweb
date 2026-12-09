@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İz Tattoo Studio — Demo | Rotaweb</title>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root { --bg:#f4f1ec; --fg:#1a1a1a; --muted:#77716a; --accent:#1a1a1a; --accent-ink:#f4f1ec; --card:#ece7df; --line:#d9d2c7; --radius:0; --font-head:"Italiana",serif; --font-body:"Work Sans",sans-serif; }
+  body { font-weight:300; }
+  .brand { font-size:30px; font-weight:400; letter-spacing:.04em; }
+  .hero { padding:60px 0 100px; text-align:center; }
+  .hero h1 { font-size:clamp(56px,10vw,150px); font-weight:400; line-height:.95; letter-spacing:-.01em; }
+  .hero .sub { display:flex; justify-content:center; gap:28px; margin-top:28px; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); flex-wrap:wrap; }
+  .art { width:min(320px,70%); margin:56px auto 0; stroke:var(--fg); fill:none; stroke-width:.7; }
+  .art path { stroke-dasharray:900; stroke-dashoffset:900; animation:draw 4s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset:0; } }
+  .h2 { font-weight:400; font-size:clamp(40px,6vw,72px); }
+  .works { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .w { background:var(--card); aspect-ratio:4/5; display:grid; place-items:center; position:relative; transition:background .4s; }
+  .w svg { width:46%; stroke:var(--fg); fill:none; stroke-width:.9; transition:transform .6s; } .w:hover { background:#e2dbd0; } .w:hover svg { transform:scale(1.08); }
+  .w figcaption { position:absolute; left:18px; right:18px; bottom:16px; display:flex; justify-content:space-between; font-size:13px; color:var(--muted); }
+  .about { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+  .about blockquote { font-family:var(--font-head); font-size:clamp(28px,3.4vw,42px); line-height:1.25; }
+  .care li { list-style:none; display:grid; grid-template-columns:60px 1fr; padding:20px 0; border-top:1px solid var(--line); } .care li:last-child { border-bottom:1px solid var(--line); } .care b { font-weight:500; }
+  .link { position:relative; font-size:14px; letter-spacing:.18em; text-transform:uppercase; } .link::after { content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px; background:currentColor; transform:scaleX(.3); transform-origin:left; transition:transform .4s; } .link:hover::after { transform:none; }
+  @media (max-width:860px){ .works { grid-template-columns:1fr 1fr; } .about { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Bu bir <b>Rotaweb</b> demo sitesidir. İşletmeniz için benzerini yaptırın → <a href="../../#iletisim">Teklif al</a></div>
+<header><nav class="wrap nav">
+  <a class="brand" href="#">İz</a>
+  <ul><li><a href="#isler">İşler</a></li><li><a href="#hakkinda">Stüdyo</a></li><li><a href="#bakim">Bakım</a></li></ul>
+  <a class="link" href="#iletisim">Randevu</a>
+</nav></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Tende kalan<br>ince bir iz.</h1>
+  <div class="sub"><span>Fine line</span><span>·</span><span>Minimal</span><span>·</span><span>Botanik</span></div>
+  <svg class="art" viewBox="0 0 200 200"><path d="M100 190V70"/><path d="M100 120c-30-4-46-26-44-52 26 2 44 22 44 52z"/><path d="M100 96c26-4 40-22 38-46-24 2-38 20-38 46z"/><path d="M100 70c-6-16-2-34 10-46 8 16 4 34-10 46z"/><path d="M100 150c-20 0-34-10-38-26 18-2 34 8 38 26z"/></svg>
+</div></section>
+
+<section id="isler" style="padding-top:0"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px"><h2 class="h2">Seçili işler</h2><a class="link" href="#">Tüm portfolyo</a></div>
+  <div class="works">
+    <figure class="w"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30"/><path d="M50 20c10 10 10 50 0 60M50 20c-10 10-10 50 0 60M20 50h60"/></svg><figcaption><span>Küre</span><span>Bilek · 3 cm</span></figcaption></figure>
+    <figure class="w"><svg viewBox="0 0 100 100"><path d="M50 90V30M50 60c-14-2-22-12-21-24 12 1 21 10 21 24zM50 48c12-2 19-11 18-22-11 1-18 9-18 22z"/></svg><figcaption><span>Zeytin dalı</span><span>Önkol · 8 cm</span></figcaption></figure>
+    <figure class="w"><svg viewBox="0 0 100 100"><path d="M30 60a20 20 0 1 0 30-26 16 16 0 1 1-30 26z"/><path d="M68 28l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg><figcaption><span>Ay</span><span>Kulak arkası · 2 cm</span></figcaption></figure>
+    <figure class="w"><svg viewBox="0 0 100 100"><path d="M20 70c10-30 50-30 60 0M30 70c6-18 34-18 40 0M40 70c3-8 17-8 20 0"/></svg><figcaption><span>Gün doğumu</span><span>Kaburga · 10 cm</span></figcaption></figure>
+    <figure class="w"><svg viewBox="0 0 100 100"><path d="M50 20 58 42 80 42 62 56 69 78 50 64 31 78 38 56 20 42 42 42z"/></svg><figcaption><span>Yıldız</span><span>Parmak · 1 cm</span></figcaption></figure>
+    <figure class="w"><svg viewBox="0 0 100 100"><path d="M15 55c12-14 23-14 35 0s23 14 35 0"/><path d="M15 45c12-14 23-14 35 0s23 14 35 0"/></svg><figcaption><span>Deniz</span><span>Ayak bileği · 6 cm</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="hakkinda" style="background:var(--card)"><div class="wrap about">
+  <blockquote>“Her dövme, bir hikâyenin en sade hâli. Biz o hikâyeyi tek bir ince çizgiyle anlatmaya çalışıyoruz.”</blockquote>
+  <div><span class="eyebrow">Stüdyo</span><p class="lead" style="margin-bottom:18px">İz, 2018'den beri Alsancak'ta yalnızca fine line ve minimal dövmeye odaklanan butik bir stüdyo.</p><p class="muted">Tüm iğneler ve mürekkepler tek kullanımlık, vegan ve Avrupa standartlarında sertifikalıdır.</p></div>
+</div></section>
+
+<section id="bakim"><div class="wrap about" style="align-items:start">
+  <div><span class="eyebrow">Sonrası</span><h2 class="h2">Bakım rehberi</h2></div>
+  <ul class="care">
+    <li><b>01</b><span>İlk 3 saat koruyucu filmi çıkarmayın.</span></li>
+    <li><b>02</b><span>Günde 2 kez ılık suyla yıkayıp ince krem sürün.</span></li>
+    <li><b>03</b><span>2 hafta güneş, havuz ve deniz yok.</span></li>
+    <li><b>04</b><span>Kabuklanmayı kaşımayın, kendiliğinden düşsün.</span></li>
+  </ul>
+</div></section>
+
+<section id="iletisim" style="padding-top:0"><div class="wrap center">
+  <h2 class="h2">Randevu için</h2>
+  <p class="lead" style="margin:14px auto 28px">Fikrinizi ve yerleşim bölgesini yazın; size taslak ve fiyatla dönelim.</p>
+  <a class="btn btn-accent" href="#">Mesaj gönder</a>
+</div></section>
+<footer class="demo-foot"><div class="wrap"><span>© İz Tattoo Studio — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+</body>
+</html>

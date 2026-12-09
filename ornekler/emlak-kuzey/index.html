@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuzey Emlak — Demo | Rotaweb</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root { --bg:#f5f7fb; --fg:#0f1d3a; --muted:#5b6782; --accent:#c8963e; --accent-ink:#fff; --card:#fff; --line:#e3e8f2; --radius:14px; --font-head:"Plus Jakarta Sans",sans-serif; --font-body:"Plus Jakarta Sans",sans-serif; }
+  header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+  .logo-i { width:36px; height:36px; border-radius:10px; background:var(--fg); display:grid; place-items:center; color:var(--accent); }
+  .hero { position:relative; padding:120px 0 150px; color:#fff; background:linear-gradient(rgba(15,29,58,.55),rgba(15,29,58,.75)), url(https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800&q=70&auto=format&fit=crop) center/cover; }
+  .hero h1 { font-size:clamp(36px,5.5vw,64px); font-weight:800; max-width:720px; margin-bottom:18px; }
+  .hero p { font-size:18px; opacity:.85; max-width:560px; }
+  .search { position:relative; margin-top:-64px; z-index:2; }
+  .search form { background:#fff; border-radius:18px; padding:22px; box-shadow:0 24px 60px rgba(15,29,58,.14); display:grid; grid-template-columns:repeat(4,1fr) auto; gap:14px; align-items:end; }
+  .tabs { display:flex; gap:8px; margin-bottom:14px; } .tabs button { font:600 14px inherit; padding:8px 18px; border-radius:999px; border:1px solid var(--line); background:#fff; cursor:pointer; color:var(--fg); } .tabs .on { background:var(--fg); color:#fff; border-color:var(--fg); }
+  .prop .ph { position:relative; aspect-ratio:4/3; overflow:hidden; } .prop img { width:100%; height:100%; transition:transform .5s; } .prop:hover img { transform:scale(1.06); }
+  .badge { position:absolute; top:14px; left:14px; background:var(--accent); color:#fff; font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; }
+  .price { font-size:22px; font-weight:800; color:var(--fg); } .meta { display:flex; gap:16px; font-size:13px; color:var(--muted); margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
+  .prop { transition:box-shadow .25s, transform .25s; } .prop:hover { box-shadow:0 18px 40px rgba(15,29,58,.12); transform:translateY(-4px); }
+  .stat b { display:block; font-size:40px; font-weight:800; color:var(--accent); }
+  .why { background:var(--fg); color:#fff; } .why .muted { color:#aab4cc; }
+  .cta { background:var(--card); border-radius:24px; padding:56px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; border:1px solid var(--line); }
+  @media (max-width:900px){ .search form { grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px){ .search form { grid-template-columns:1fr; } .cta { padding:32px; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Bu bir <b>Rotaweb</b> demo sitesidir. İşletmeniz için benzerini yaptırın → <a href="../../#iletisim">Teklif al</a></div>
+<header><nav class="wrap nav">
+  <a class="brand" href="#"><span class="logo-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></span>Kuzey Emlak</a>
+  <ul><li><a href="#ilanlar">İlanlar</a></li><li><a href="#hizmet">Hizmetler</a></li><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+  <a class="btn btn-accent" href="#iletisim">Mülkünü Değerle</a>
+</nav></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Hayalinizdeki eve giden en kısa yol.</h1>
+  <p>İstanbul'un en seçkin bölgelerinde satılık ve kiralık 1.200'den fazla doğrulanmış ilan.</p>
+</div></section>
+
+<div class="wrap search">
+  <div class="tabs"><button class="on">Satılık</button><button>Kiralık</button><button>Projeler</button></div>
+  <form onsubmit="event.preventDefault()">
+    <label class="field">Konum<select><option>Tümü</option><option>Beşiktaş</option><option>Kadıköy</option><option>Sarıyer</option></select></label>
+    <label class="field">Emlak tipi<select><option>Daire</option><option>Villa</option><option>Rezidans</option></select></label>
+    <label class="field">Oda sayısı<select><option>2+1</option><option>3+1</option><option>4+1</option></select></label>
+    <label class="field">Maks. fiyat<select><option>10.000.000 ₺</option><option>20.000.000 ₺</option><option>Limitsiz</option></select></label>
+    <button class="btn btn-accent">Ara</button>
+  </form>
+</div>
+
+<section id="ilanlar"><div class="wrap">
+  <span class="eyebrow">Öne çıkanlar</span><h2 class="h2">Haftanın seçili ilanları</h2>
+  <div class="grid g3" style="margin-top:36px">
+    <article class="card prop"><div class="ph"><span class="badge">Satılık</span><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=70&auto=format&fit=crop" alt="Modern villa" loading="lazy"></div><div class="card-body"><div class="price">18.750.000 ₺</div><h3 style="font-size:18px;margin:6px 0 2px">Havuzlu Modern Villa</h3><p class="muted" style="font-size:14px">Sarıyer, Zekeriyaköy</p><div class="meta"><span>5+2</span><span>420 m²</span><span>3 banyo</span></div></div></article>
+    <article class="card prop"><div class="ph"><span class="badge">Kiralık</span><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=70&auto=format&fit=crop" alt="Daire salonu" loading="lazy"></div><div class="card-body"><div class="price">65.000 ₺ / ay</div><h3 style="font-size:18px;margin:6px 0 2px">Boğaz Manzaralı Daire</h3><p class="muted" style="font-size:14px">Beşiktaş, Bebek</p><div class="meta"><span>3+1</span><span>165 m²</span><span>2 banyo</span></div></div></article>
+    <article class="card prop"><div class="ph"><span class="badge">Satılık</span><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=70&auto=format&fit=crop" alt="Müstakil ev" loading="lazy"></div><div class="card-body"><div class="price">12.400.000 ₺</div><h3 style="font-size:18px;margin:6px 0 2px">Bahçeli Müstakil Ev</h3><p class="muted" style="font-size:14px">Beykoz, Acarkent</p><div class="meta"><span>4+1</span><span>280 m²</span><span>3 banyo</span></div></div></article>
+    <article class="card prop"><div class="ph"><span class="badge">Satılık</span><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=70&auto=format&fit=crop" alt="Rezidans" loading="lazy"></div><div class="card-body"><div class="price">7.900.000 ₺</div><h3 style="font-size:18px;margin:6px 0 2px">Rezidans 2+1</h3><p class="muted" style="font-size:14px">Kadıköy, Fikirtepe</p><div class="meta"><span>2+1</span><span>110 m²</span><span>1 banyo</span></div></div></article>
+    <article class="card prop"><div class="ph"><span class="badge">Kiralık</span><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=70&auto=format&fit=crop" alt="Yatak odası" loading="lazy"></div><div class="card-body"><div class="price">38.000 ₺ / ay</div><h3 style="font-size:18px;margin:6px 0 2px">Eşyalı Stüdyo Daire</h3><p class="muted" style="font-size:14px">Şişli, Nişantaşı</p><div class="meta"><span>1+1</span><span>70 m²</span><span>1 banyo</span></div></div></article>
+    <article class="card prop"><div class="ph"><span class="badge">Proje</span><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=70&auto=format&fit=crop" alt="Villa projesi" loading="lazy"></div><div class="card-body"><div class="price">9.250.000 ₺'den</div><h3 style="font-size:18px;margin:6px 0 2px">Yeşilvadi Villaları</h3><p class="muted" style="font-size:14px">Çekmeköy, Ömerli</p><div class="meta"><span>3+1 / 4+1</span><span>210 m²+</span><span>Teslim 2027</span></div></div></article>
+  </div>
+</div></section>
+
+<section class="why" id="hizmet"><div class="wrap split">
+  <div><span class="eyebrow">Neden Kuzey?</span><h2 class="h2">20 yıllık tecrübe, şeffaf süreç.</h2><p class="lead muted">Ücretsiz ekspertiz, hukuki kontrol ve tapu işlemlerine kadar her adımda yanınızdayız.</p></div>
+  <div class="grid g2">
+    <div class="stat"><b>1.200+</b>Aktif ilan</div><div class="stat"><b>3.400</b>Mutlu aile</div>
+    <div class="stat"><b>%98</b>Memnuniyet</div><div class="stat"><b>20</b>Yıllık deneyim</div>
+  </div>
+</div></section>
+
+<section id="iletisim"><div class="wrap">
+  <div class="cta"><div><h2 class="h2">Mülkünüz ne kadar eder?</h2><p class="muted">Uzmanlarımız 24 saat içinde ücretsiz değerleme yapsın.</p></div><a class="btn btn-accent" href="tel:02120000000">0212 000 00 00</a></div>
+</div></section>
+<footer class="demo-foot"><div class="wrap"><span>© Kuzey Emlak — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+</body>
+</html>

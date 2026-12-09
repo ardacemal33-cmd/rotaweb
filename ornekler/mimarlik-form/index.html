@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Mimarlık — Demo | Rotaweb</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root { --bg:#fafaf8; --fg:#111; --muted:#777; --accent:#111; --accent-ink:#fff; --card:#f0efeb; --line:#e2e0da; --radius:0; --font-head:"Inter Tight",sans-serif; --font-body:"Inter Tight",sans-serif; }
+  body { font-weight:300; }
+  .brand { font-weight:600; letter-spacing:-.02em; font-size:20px; } .brand sup { font-weight:400; font-size:10px; color:var(--muted); margin-left:4px; }
+  .hero { padding:56px 0 0; }
+  .hero h1 { font-size:clamp(46px,8.5vw,132px); font-weight:400; letter-spacing:-.05em; line-height:.92; }
+  .hero h1 span { color:#bbb; }
+  .hero-img { margin-top:56px; height:72vh; min-height:420px; background:url(https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=2000&q=70&auto=format&fit=crop) center/cover; }
+  .facts { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line); }
+  .facts div { padding:28px 0; } .facts div + div { border-left:1px solid var(--line); padding-left:24px; } .facts b { display:block; font-size:44px; font-weight:400; letter-spacing:-.04em; }
+  .h2 { font-weight:400; letter-spacing:-.04em; font-size:clamp(34px,5vw,64px); }
+  .proj { display:grid; grid-template-columns:repeat(12,1fr); gap:24px; }
+  .p { position:relative; overflow:hidden; } .p img { width:100%; height:100%; transition:transform 1s cubic-bezier(.2,.7,.2,1); } .p:hover img { transform:scale(1.04); }
+  .p .info { display:flex; justify-content:space-between; padding-top:14px; font-size:15px; } .p .info span { color:var(--muted); }
+  .p1 { grid-column:span 7; } .p1 .im { aspect-ratio:4/3; } .p2 { grid-column:span 5; margin-top:120px; } .p2 .im { aspect-ratio:3/4; }
+  .p3 { grid-column:2 / span 5; } .p3 .im { aspect-ratio:1; } .p4 { grid-column:span 6; margin-top:80px; } .p4 .im { aspect-ratio:16/10; background:var(--card); display:grid; place-items:center; }
+  .im { overflow:hidden; }
+  .svc { display:grid; grid-template-columns:1fr 2fr; gap:48px; border-top:1px solid var(--line); padding:40px 0; }
+  .svc ul { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:0 40px; }
+  .svc li { padding:16px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; font-size:18px; transition:padding .3s; } .svc li:hover { padding-left:10px; } .svc li span { color:var(--muted); font-size:14px; }
+  .contact { background:var(--fg); color:#fff; padding:100px 0; }
+  .contact a.big { overflow-wrap:anywhere; font-size:clamp(26px,6vw,84px); letter-spacing:-.04em; font-weight:400; border-bottom:1px solid #444; transition:border-color .3s; } .contact a.big:hover { border-color:#fff; }
+  @media (max-width:860px){ .facts, .svc, .svc ul { grid-template-columns:1fr 1fr; } .svc { grid-template-columns:1fr; } .proj > * { grid-column:1 / -1 !important; margin-top:0 !important; } .facts div + div { border-left:0; padding-left:0; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Bu bir <b>Rotaweb</b> demo sitesidir. İşletmeniz için benzerini yaptırın → <a href="../../#iletisim">Teklif al</a></div>
+<header><nav class="wrap nav">
+  <a class="brand" href="#">FORM<sup>MİMARLIK</sup></a>
+  <ul><li><a href="#projeler">Projeler</a></li><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+  <a href="#iletisim" style="font-weight:500">Proje başlat →</a>
+</nav></header>
+
+<section class="hero" style="padding-bottom:0"><div class="wrap">
+  <h1>Işık, malzeme<br>ve <span>sessizlik.</span></h1>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:28px;flex-wrap:wrap"><p class="lead">İstanbul merkezli; konut, ofis ve kamusal yapılarda yalın ve zamansız mimari üreten bir tasarım stüdyosu.</p><span class="muted">Est. 2011</span></div>
+</div><div class="hero-img"></div></section>
+
+<div class="wrap facts"><div><b>120+</b>Tamamlanan proje</div><div><b>14</b>Mimari ödül</div><div><b>9</b>Şehir</div><div><b>32</b>Kişilik ekip</div></div>
+
+<section id="projeler"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;gap:20px;flex-wrap:wrap"><h2 class="h2">Seçili projeler</h2><span class="muted">2019 — 2026</span></div>
+  <div class="proj">
+    <a class="p p1" href="#"><div class="im"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1200&q=70&auto=format&fit=crop" alt="Kültür merkezi" loading="lazy"></div><div class="info"><b style="font-weight:500">Kıyı Kültür Merkezi</b><span>İzmir · Kamusal</span></div></a>
+    <a class="p p2" href="#"><div class="im"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=70&auto=format&fit=crop" alt="Konut iç mekan" loading="lazy"></div><div class="info"><b style="font-weight:500">Teras Evler</b><span>Bodrum · Konut</span></div></a>
+    <a class="p p3" href="#"><div class="im"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&q=70&auto=format&fit=crop" alt="Mimari çizim" loading="lazy"></div><div class="info"><b style="font-weight:500">Atölye 54</b><span>Sakarya · Endüstriyel</span></div></a>
+    <a class="p p4" href="#"><div class="im"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=70&auto=format&fit=crop" alt="Ofis kulesi" loading="lazy"></div><div class="info"><b style="font-weight:500">Levent Ofis Kulesi</b><span>İstanbul · Ofis</span></div></a>
+  </div>
+</div></section>
+
+<section id="hizmetler" style="padding-top:0"><div class="wrap">
+  <div class="svc"><h2 class="h2" style="font-size:clamp(28px,3.4vw,40px)">Hizmetler</h2>
+    <ul><li>Mimari tasarım<span>01</span></li><li>İç mimarlık<span>02</span></li><li>Kentsel tasarım<span>03</span></li><li>Restorasyon<span>04</span></li><li>Peyzaj<span>05</span></li><li>Proje yönetimi<span>06</span></li></ul>
+  </div>
+</div></section>
+
+<section class="contact" id="iletisim"><div class="wrap">
+  <p class="muted" style="margin-bottom:20px">Yeni bir proje mi planlıyorsunuz?</p>
+  <a class="big" href="#">studio@ornekmimarlik.com</a>
+  <div class="grid g3" style="margin-top:64px;color:#aaa;font-size:15px"><div>Maslak Mah. Örnek Sk. No: 00<br>Sarıyer, İstanbul</div><div>+90 212 000 00 00</div><div>Instagram · LinkedIn · Behance</div></div>
+</div></section>
+<footer class="demo-foot" style="background:var(--fg);border-color:#222"><div class="wrap"><span>© Form Mimarlık — Demo</span><span>Tasarım: <a href="../../" style="color:#fff">Rotaweb</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demir & Kaya Hukuk — Demo | Rotaweb</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root { --bg:#fbfaf7; --fg:#1b2a41; --muted:#5f6b7a; --accent:#8c2f39; --accent-ink:#fff; --card:#fff; --line:#e6e2d8; --radius:4px; --font-head:"Libre Baskerville",serif; --font-body:"Source Sans 3",sans-serif; }
+  .top { background:var(--fg); color:#c9d1dc; font-size:13px; } .top .wrap { display:flex; justify-content:space-between; padding:8px 24px; }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .brand { font-size:20px; } .brand small { display:block; font-family:var(--font-body); font-size:11px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; font-weight:600; }
+  .seal { width:42px; height:42px; border:2px solid var(--accent); border-radius:50%; display:grid; place-items:center; color:var(--accent); font-family:var(--font-head); font-weight:700; }
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; min-height:560px; }
+  .hero .txt { padding:80px max(24px, calc((100vw - 1160px)/2 + 24px)); padding-right:56px; display:flex; flex-direction:column; justify-content:center; }
+  .hero h1 { font-size:clamp(34px,4.4vw,54px); margin-bottom:20px; }
+  .hero img { width:100%; height:100%; }
+  .area { padding:32px; border:1px solid var(--line); background:#fff; position:relative; transition:border-color .2s; }
+  .area::before { content:""; position:absolute; left:0; top:0; height:3px; width:0; background:var(--accent); transition:width .35s; }
+  .area:hover::before { width:100%; } .area:hover { border-color:transparent; box-shadow:0 14px 34px rgba(27,42,65,.08); }
+  .area h3 { font-size:19px; margin:14px 0 8px; } .area svg { color:var(--accent); }
+  .num { background:var(--fg); color:#fff; } .num b { display:block; font-family:var(--font-head); font-size:44px; color:#e3c9a8; }
+  .person img { aspect-ratio:4/5; width:100%; filter:grayscale(1); transition:filter .4s; } .person:hover img { filter:none; }
+  .person h3 { font-size:18px; margin-top:14px; }
+  .faq details { border-bottom:1px solid var(--line); padding:20px 0; } .faq summary { cursor:pointer; font-weight:600; font-size:17px; list-style:none; display:flex; justify-content:space-between; } .faq summary::after { content:"+"; color:var(--accent); font-size:22px; } .faq details[open] summary::after { content:"–"; } .faq p { margin-top:10px; color:var(--muted); }
+  @media (max-width:900px){ .hero { grid-template-columns:1fr; } .hero img { max-height:340px; } .hero .txt { padding:56px 24px; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Bu bir <b>Rotaweb</b> demo sitesidir. İşletmeniz için benzerini yaptırın → <a href="../../#iletisim">Teklif al</a></div>
+<div class="top"><div class="wrap"><span>Pzt – Cum 09:00 – 18:00</span><span>0212 000 00 00 · info@ornekhukuk.com</span></div></div>
+<header><nav class="wrap nav">
+  <a class="brand" href="#" style="display:flex;gap:12px;align-items:center"><span class="seal">DK</span><span>Demir &amp; Kaya<small>Hukuk Bürosu</small></span></a>
+  <ul><li><a href="#alanlar">Çalışma Alanları</a></li><li><a href="#ekip">Ekibimiz</a></li><li><a href="#sss">SSS</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+  <a class="btn btn-accent" href="#iletisim">Ön Görüşme</a>
+</nav></header>
+
+<section class="hero" style="padding:0">
+  <div class="txt">
+    <span class="eyebrow">1998'den beri</span>
+    <h1>Hakkınızı, tecrübe ve kararlılıkla savunuyoruz.</h1>
+    <p class="lead">Ticaret, aile, iş ve gayrimenkul hukukunda 25 yılı aşkın deneyimle bireylere ve şirketlere stratejik hukuki danışmanlık.</p>
+    <div style="display:flex;gap:12px;margin-top:30px;flex-wrap:wrap"><a class="btn btn-accent" href="#iletisim">Ücretsiz ön görüşme</a><a class="btn btn-line" href="#alanlar">Çalışma alanları</a></div>
+  </div>
+  <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&q=70&auto=format&fit=crop" alt="Hukuk kitapları ve terazi">
+</section>
+
+<section id="alanlar"><div class="wrap">
+  <div class="center"><span class="eyebrow">Uzmanlık</span><h2 class="h2">Çalışma alanlarımız</h2></div>
+  <div class="grid g3" style="margin-top:40px">
+    <div class="area"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3"/></svg><h3>Ticaret ve Şirketler</h3><p class="muted">Şirket kuruluşu, birleşme, sözleşme ve ortaklık uyuşmazlıkları.</p></div>
+    <div class="area"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1.5-4.5 4-4.5"/></svg><h3>Aile Hukuku</h3><p class="muted">Boşanma, velayet, nafaka ve mal paylaşımı davaları.</p></div>
+    <div class="area"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg><h3>Gayrimenkul</h3><p class="muted">Tapu iptal, kira tespiti, kentsel dönüşüm ve inşaat sözleşmeleri.</p></div>
+    <div class="area"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z"/></svg><h3>İş Hukuku</h3><p class="muted">İşe iade, kıdem-ihbar tazminatı ve işveren danışmanlığı.</p></div>
+    <div class="area"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><h3>Ceza Hukuku</h3><p class="muted">Soruşturma ve kovuşturma süreçlerinde etkin savunma.</p></div>
+    <div class="area"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg><h3>Miras Hukuku</h3><p class="muted">Vasiyetname, mirasçılık belgesi ve tenkis davaları.</p></div>
+  </div>
+</div></section>
+
+<section class="num"><div class="wrap grid g4 center">
+  <div><b>25+</b>Yıllık deneyim</div><div><b>2.100</b>Sonuçlanan dava</div><div><b>12</b>Uzman avukat</div><div><b>%94</b>Müvekkil memnuniyeti</div>
+</div></section>
+
+<section id="ekip"><div class="wrap">
+  <span class="eyebrow">Ekibimiz</span><h2 class="h2">Kurucu ortaklar</h2>
+  <div class="grid g3" style="margin-top:36px">
+    <div class="person"><div style="aspect-ratio:4/5;background:linear-gradient(160deg,#dfe4ea,#b8c2cf);display:grid;place-items:center;font:700 64px var(--font-head);color:#fff">AD</div><h3>Av. Ahmet Demir</h3><p class="muted">Kurucu Ortak · Ticaret Hukuku</p></div>
+    <div class="person"><div style="aspect-ratio:4/5;background:linear-gradient(160deg,#eadfdf,#cfb8b8);display:grid;place-items:center;font:700 64px var(--font-head);color:#fff">ZK</div><h3>Av. Zeynep Kaya</h3><p class="muted">Kurucu Ortak · Aile Hukuku</p></div>
+    <div class="person"><img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?w=700&q=70&auto=format&fit=crop" alt="Müvekkil görüşmesi" loading="lazy"><h3>Müvekkil odaklı yaklaşım</h3><p class="muted">Her dosyada tek bir sorumlu avukat</p></div>
+  </div>
+</div></section>
+
+<section id="sss" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap split" style="align-items:start">
+  <div><span class="eyebrow">Sıkça sorulanlar</span><h2 class="h2">Merak ettikleriniz</h2></div>
+  <div class="faq">
+    <details open><summary>İlk görüşme ücretli mi?</summary><p>30 dakikalık ilk değerlendirme görüşmesi ücretsizdir.</p></details>
+    <details><summary>Online danışmanlık veriyor musunuz?</summary><p>Evet, görüntülü görüşme ile tüm Türkiye'ye hizmet veriyoruz.</p></details>
+    <details><summary>Avukatlık ücreti nasıl belirlenir?</summary><p>Barolar Birliği asgari ücret tarifesi esas alınarak, dosyanın kapsamına göre yazılı olarak belirlenir.</p></details>
+  </div>
+</div></section>
+
+<section id="iletisim"><div class="wrap center">
+  <h2 class="h2">Hukuki sorununuzu birlikte değerlendirelim.</h2><p class="lead">Formu doldurun, 24 saat içinde size dönüş yapalım.</p>
+  <a class="btn btn-accent" style="margin-top:26px" href="tel:02120000000">0212 000 00 00</a>
+</div></section>
+<footer class="demo-foot"><div class="wrap"><span>© Demir &amp; Kaya Hukuk Bürosu — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+</body>
+</html>

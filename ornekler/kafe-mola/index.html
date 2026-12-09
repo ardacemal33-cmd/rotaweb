@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mola Kafe — Demo | Rotaweb</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root { --bg:#f6efe4; --fg:#2b1d14; --muted:#7a6656; --accent:#c4562a; --accent-ink:#fff; --card:#fffaf2; --line:#e8dccb; --radius:999px; --font-head:"Fraunces",serif; --font-body:"DM Sans",sans-serif; }
+  .brand { font-size:28px; } .brand i { font-style:normal; color:var(--accent); }
+  .hero { padding:56px 0 88px; }
+  .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .hero h1 { font-size:clamp(46px,7vw,92px); line-height:.98; letter-spacing:-.02em; }
+  .hero h1 em { color:var(--accent); font-style:italic; }
+  .stack { position:relative; aspect-ratio:1; }
+  .stack img { position:absolute; border-radius:28px; box-shadow:0 30px 60px rgba(43,29,20,.18); }
+  .stack .a { width:72%; height:80%; right:0; top:0; } .stack .b { width:50%; height:52%; left:0; bottom:0; border:8px solid var(--bg); }
+  .sticker { position:absolute; left:8%; top:10%; width:120px; height:120px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; text-align:center; font:700 15px/1.2 var(--font-head); animation:spin 14s linear infinite; z-index:2; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .tabs { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:32px 0 40px; }
+  .tabs button { font:500 15px var(--font-body); padding:10px 22px; border-radius:999px; border:1.5px solid var(--fg); background:transparent; color:var(--fg); cursor:pointer; transition:.2s; }
+  .tabs button.on, .tabs button:hover { background:var(--fg); color:var(--bg); }
+  .menu { display:grid; grid-template-columns:1fr 1fr; gap:6px 56px; max-width:900px; margin:0 auto; }
+  .item { display:flex; align-items:baseline; gap:12px; padding:16px 0; border-bottom:1px dashed var(--line); }
+  .item h4 { font-size:19px; } .item .dots { flex:1; } .item b { font-family:var(--font-head); font-size:19px; color:var(--accent); }
+  .item small { display:block; color:var(--muted); font-size:14px; }
+  .hidden { display:none; }
+  .band { background:var(--fg); color:var(--bg); overflow:hidden; padding:26px 0; }
+  .band div { display:flex; gap:40px; white-space:nowrap; font:700 34px var(--font-head); animation:slide 22s linear infinite; }
+  .band span:nth-child(even) { color:var(--accent); }
+  @keyframes slide { to { transform:translateX(-50%); } }
+  .gal { display:grid; grid-template-columns:2fr 1fr 1fr; gap:16px; } .gal img { border-radius:24px; width:100%; height:100%; min-height:240px; transition:transform .4s; } .gal img:hover { transform:rotate(-1.5deg) scale(1.02); }
+  .info { background:var(--card); border-radius:32px; padding:48px; border:1px solid var(--line); }
+  @media (max-width:860px){ .hero-grid, .menu { grid-template-columns:1fr; } .gal { grid-template-columns:1fr 1fr; } .gal img:first-child { grid-column:span 2; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Bu bir <b>Rotaweb</b> demo sitesidir. İşletmeniz için benzerini yaptırın → <a href="../../#iletisim">Teklif al</a></div>
+<header><nav class="wrap nav">
+  <a class="brand" href="#">mola<i>.</i></a>
+  <ul><li><a href="#menu">Menü</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#ziyaret">Ziyaret</a></li></ul>
+  <a class="btn btn-accent" href="#ziyaret">Masa ayırt</a>
+</nav></header>
+
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">Moda, Kadıköy · 2019'dan beri</span>
+    <h1>Kahveye <em>yavaş</em> bir mola ver.</h1>
+    <p class="lead" style="margin:22px 0 32px">Her sabah taze kavrulan çekirdekler, ev yapımı tatlılar ve gün boyu kahvaltı. Acele yok, sadece iyi kahve.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-accent" href="#menu">Menüyü gör</a><a class="btn btn-line" href="#ziyaret">Yol tarifi</a></div>
+  </div>
+  <div class="stack">
+    <div class="sticker">taze<br>kavrum<br>her gün</div>
+    <img class="a" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&q=70&auto=format&fit=crop" alt="Kafe iç mekan">
+    <img class="b" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=70&auto=format&fit=crop" alt="Fincanda kahve">
+  </div>
+</div></section>
+
+<div class="band"><div><span>Filtre kahve</span><span>✦</span><span>Ev yapımı cheesecake</span><span>✦</span><span>Serpme kahvaltı</span><span>✦</span><span>Soğuk demleme</span><span>✦</span><span>Filtre kahve</span><span>✦</span><span>Ev yapımı cheesecake</span><span>✦</span><span>Serpme kahvaltı</span><span>✦</span><span>Soğuk demleme</span><span>✦</span></div></div>
+
+<section id="menu"><div class="wrap center">
+  <span class="eyebrow">Menü</span><h2 class="h2">Bugün ne içiyoruz?</h2>
+  <div class="tabs" id="tabs"><button class="on" data-t="kahve">Kahveler</button><button data-t="tatli">Tatlılar</button><button data-t="kahvalti">Kahvaltı</button></div>
+  <div class="menu" data-p="kahve" style="text-align:left">
+    <div class="item"><div><h4>Espresso</h4><small>Günün çekirdeğiyle, tek shot</small></div><span class="dots"></span><b>₺85</b></div>
+    <div class="item"><div><h4>Flat White</h4><small>Çift shot, ipeksi süt</small></div><span class="dots"></span><b>₺125</b></div>
+    <div class="item"><div><h4>V60 Filtre</h4><small>Etiyopya veya Kolombiya</small></div><span class="dots"></span><b>₺140</b></div>
+    <div class="item"><div><h4>Soğuk Demleme</h4><small>18 saat demlenmiş</small></div><span class="dots"></span><b>₺135</b></div>
+    <div class="item"><div><h4>Latte</h4><small>Yulaf sütü seçeneğiyle</small></div><span class="dots"></span><b>₺120</b></div>
+    <div class="item"><div><h4>Türk Kahvesi</h4><small>Közde, lokum eşliğinde</small></div><span class="dots"></span><b>₺90</b></div>
+  </div>
+  <div class="menu hidden" data-p="tatli" style="text-align:left">
+    <div class="item"><div><h4>San Sebastian</h4><small>Yanık cheesecake</small></div><span class="dots"></span><b>₺165</b></div>
+    <div class="item"><div><h4>Havuçlu Kek</h4><small>Krem peynirli</small></div><span class="dots"></span><b>₺120</b></div>
+    <div class="item"><div><h4>Brownie</h4><small>Bitter çikolata, deniz tuzu</small></div><span class="dots"></span><b>₺110</b></div>
+    <div class="item"><div><h4>Tarçınlı Rulo</h4><small>Her sabah fırından</small></div><span class="dots"></span><b>₺95</b></div>
+  </div>
+  <div class="menu hidden" data-p="kahvalti" style="text-align:left">
+    <div class="item"><div><h4>Serpme Kahvaltı</h4><small>2 kişilik, sınırsız çay</small></div><span class="dots"></span><b>₺780</b></div>
+    <div class="item"><div><h4>Avokado Tost</h4><small>Ekşi maya, poşe yumurta</small></div><span class="dots"></span><b>₺260</b></div>
+    <div class="item"><div><h4>Menemen</h4><small>Köy tereyağıyla</small></div><span class="dots"></span><b>₺195</b></div>
+    <div class="item"><div><h4>Granola Kase</h4><small>Yoğurt, mevsim meyveleri</small></div><span class="dots"></span><b>₺210</b></div>
+  </div>
+</div></section>
+
+<section id="galeri" style="padding-top:0"><div class="wrap gal">
+  <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1000&q=70&auto=format&fit=crop" alt="Kafe" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=70&auto=format&fit=crop" alt="Kahve" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=70&auto=format&fit=crop" alt="Tabak" loading="lazy">
+</div></section>
+
+<section id="ziyaret" style="padding-top:0"><div class="wrap"><div class="info split">
+  <div><span class="eyebrow">Bizi ziyaret edin</span><h2 class="h2">Moda Caddesi No: 00, Kadıköy</h2><p class="lead">Hafta içi 08:00 – 22:00 · Hafta sonu 09:00 – 23:00</p></div>
+  <form class="grid" onsubmit="event.preventDefault();this.querySelector('button').textContent='Talebiniz alındı ✓'">
+    <div class="grid g2"><label class="field">Tarih<input type="date"></label><label class="field">Kişi<select><option>2 kişi</option><option>4 kişi</option><option>6+ kişi</option></select></label></div>
+    <label class="field">Telefon<input placeholder="05XX XXX XX XX"></label>
+    <button class="btn btn-accent" style="justify-content:center">Masa ayırt</button>
+  </form>
+</div></div></section>
+<footer class="demo-foot"><div class="wrap"><span>© Mola Kafe — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+<script>
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.menu').forEach(m => m.classList.toggle('hidden', m.dataset.p !== b.dataset.t));
+  });
+</script>
+</body>
+</html>

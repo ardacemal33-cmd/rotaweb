@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usta Barber Club — Demo | Rotaweb</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root { --bg:#121212; --fg:#f2f0eb; --muted:#9b978e; --accent:#c9a45c; --accent-ink:#121212; --card:#1b1b1b; --line:#2b2b2b; --radius:0; --font-head:"Oswald",sans-serif; --font-body:"Inter",sans-serif; }
+  .brand { font-size:24px; letter-spacing:.12em; text-transform:uppercase; } .brand em { font-style:normal; color:var(--accent); }
+  .hero { display:grid; grid-template-columns:1fr 1fr; min-height:88vh; padding:0; }
+  .hero .tx { display:flex; flex-direction:column; justify-content:center; padding:64px max(24px, calc((100vw - 1160px)/2 + 24px)); padding-right:48px; }
+  .hero h1 { font-size:clamp(54px,7.5vw,110px); text-transform:uppercase; line-height:.92; }
+  .hero h1 span { color:var(--accent); }
+  .hero .ph { background:url(https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=70&auto=format&fit=crop) center/cover; filter:grayscale(.6) contrast(1.1); position:relative; }
+  .hero .ph::after { content:"EST. 2015"; position:absolute; left:-1px; bottom:40px; background:var(--accent); color:var(--accent-ink); font:700 16px var(--font-head); letter-spacing:.2em; padding:12px 20px; }
+  .h2 { text-transform:uppercase; letter-spacing:.02em; }
+  .price { display:grid; grid-template-columns:repeat(2,1fr); gap:0 64px; }
+  .pr { display:flex; align-items:baseline; gap:14px; padding:22px 0; border-bottom:1px solid var(--line); }
+  .pr h3 { font-size:22px; text-transform:uppercase; letter-spacing:.04em; } .pr .d { flex:1; border-bottom:1px dotted #555; transform:translateY(-6px); } .pr b { font:700 22px var(--font-head); color:var(--accent); }
+  .pr small { display:block; font-size:13px; color:var(--muted); text-transform:none; letter-spacing:0; font-family:var(--font-body); font-weight:400; }
+  .team .m { position:relative; overflow:hidden; aspect-ratio:3/4; background:var(--card); }
+  .team .m .ini { position:absolute; inset:0; display:grid; place-items:center; font:700 110px var(--font-head); color:#262626; transition:color .4s, transform .6s; }
+  .team .m:hover .ini { color:var(--accent); transform:scale(1.08); }
+  .team .m .cap { position:absolute; left:0; right:0; bottom:0; padding:20px; border-top:1px solid var(--line); background:rgba(18,18,18,.9); }
+  .team h3 { font-size:22px; text-transform:uppercase; }
+  .book { background:var(--accent); color:var(--accent-ink); text-align:center; padding:80px 0; }
+  .book .h2 { font-size:clamp(40px,6vw,72px); } .book .btn { background:var(--accent-ink); color:var(--accent); }
+  @media (max-width:860px){ .hero, .price { grid-template-columns:1fr; } .hero .ph { min-height:360px; } .hero .tx { padding:56px 24px; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Bu bir <b>Rotaweb</b> demo sitesidir. İşletmeniz için benzerini yaptırın → <a href="../../#iletisim">Teklif al</a></div>
+<header style="border-bottom:1px solid var(--line)"><nav class="wrap nav">
+  <a class="brand" href="#">Usta<em>.</em>Barber</a>
+  <ul><li><a href="#fiyat">Fiyatlar</a></li><li><a href="#ekip">Ekip</a></li><li><a href="#randevu">Randevu</a></li></ul>
+  <a class="btn btn-accent" href="#randevu">Randevu al</a>
+</nav></header>
+
+<section class="hero">
+  <div class="tx">
+    <span class="eyebrow">Erkek bakım kulübü · Bağdat Caddesi</span>
+    <h1>Keskin<br>görün.<br><span>İyi hisset.</span></h1>
+    <p class="lead" style="margin:24px 0 32px">Klasik berber geleneği, modern teknikle buluşuyor. Sıcak havlu, ustura tıraş ve bir fincan kahve dahil.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-accent" href="#randevu">Online randevu</a><a class="btn btn-line" href="#fiyat">Fiyatlar</a></div>
+  </div>
+  <div class="ph"></div>
+</section>
+
+<section id="fiyat"><div class="wrap">
+  <span class="eyebrow">Fiyat listesi</span><h2 class="h2" style="margin-bottom:28px">Hizmetler</h2>
+  <div class="price">
+    <div class="pr"><h3>Saç kesimi<small>Yıkama ve şekillendirme dahil</small></h3><span class="d"></span><b>₺550</b></div>
+    <div class="pr"><h3>Ustura tıraş<small>Sıcak havlu ritüeli</small></h3><span class="d"></span><b>₺400</b></div>
+    <div class="pr"><h3>Saç + sakal<small>Kulübün favorisi</small></h3><span class="d"></span><b>₺850</b></div>
+    <div class="pr"><h3>Sakal tasarımı<small>Konturlama ve bakım yağı</small></h3><span class="d"></span><b>₺350</b></div>
+    <div class="pr"><h3>Çocuk kesimi<small>12 yaş altı</small></h3><span class="d"></span><b>₺380</b></div>
+    <div class="pr"><h3>Damat paketi<small>Kesim, tıraş, cilt bakımı</small></h3><span class="d"></span><b>₺2.200</b></div>
+  </div>
+</div></section>
+
+<section id="ekip" style="padding-top:0"><div class="wrap team">
+  <span class="eyebrow">Ustalarımız</span><h2 class="h2" style="margin-bottom:28px">Ekip</h2>
+  <div class="grid g3">
+    <div class="m"><span class="ini">MK</span><div class="cap"><h3>Mehmet Kılıç</h3><p class="muted">Kurucu usta · 18 yıl</p></div></div>
+    <div class="m"><span class="ini">EY</span><div class="cap"><h3>Emre Yalçın</h3><p class="muted">Fade uzmanı · 9 yıl</p></div></div>
+    <div class="m"><span class="ini">BA</span><div class="cap"><h3>Burak Arslan</h3><p class="muted">Sakal tasarımı · 7 yıl</p></div></div>
+  </div>
+</div></section>
+
+<section class="book" id="randevu"><div class="wrap">
+  <h2 class="h2">Koltuğunuz hazır</h2>
+  <p style="margin:12px 0 30px;font-size:17px">Salı – Pazar 10:00 – 21:00 · Pazartesi kapalı</p>
+  <a class="btn" href="tel:02160000000">0216 000 00 00</a>
+</div></section>
+<footer class="demo-foot"><div class="wrap"><span>© Usta Barber Club — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+</body>
+</html>

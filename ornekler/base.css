@@ -1,0 +1,50 @@
+/* Rotaweb demo siteleri — ortak temel stiller. Her demo kendi :root değişkenleriyle temasını belirler. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; font-family: var(--font-body, system-ui, sans-serif); background: var(--bg); color: var(--fg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, .brand { font-family: var(--font-head, inherit); line-height: 1.15; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; object-fit: cover; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+section { padding: 88px 0; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; display: inline-block; margin-bottom: 12px; }
+.h2 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 14px; }
+.lead { font-size: 17px; color: var(--muted); max-width: 580px; }
+.center { text-align: center; } .center .lead { margin: 0 auto; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: var(--radius, 10px); font-weight: 600; font-size: 15px; border: 1.5px solid transparent; cursor: pointer; font-family: inherit; transition: transform .15s, opacity .15s, background .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-accent { background: var(--accent); color: var(--accent-ink, #fff); }
+.btn-line { border-color: currentColor; background: transparent; color: inherit; }
+
+.nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+.nav ul { display: flex; gap: 30px; list-style: none; font-size: 15px; font-weight: 500; }
+.nav ul a { opacity: .75; transition: opacity .15s; } .nav ul a:hover { opacity: 1; }
+.brand { font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+
+.grid { display: grid; gap: 24px; }
+.g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+.card { background: var(--card); border-radius: var(--radius, 12px); overflow: hidden; border: 1px solid var(--line, transparent); }
+.card-body { padding: 24px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+
+.field { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.field input, .field select, .field textarea { font: inherit; padding: 13px 14px; border-radius: var(--radius, 10px); border: 1px solid var(--line, #ddd); background: var(--card); color: var(--fg); }
+
+footer.demo-foot { padding: 32px 0; font-size: 14px; border-top: 1px solid var(--line, rgba(128,128,128,.25)); color: var(--muted); }
+footer.demo-foot .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* Demo şeridi */
+.demo-bar { background: #14141a; color: #fff; font: 500 13px/1.4 system-ui, sans-serif; text-align: center; padding: 9px 16px; }
+.demo-bar a { color: #c9f24d; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .g3, .g4 { grid-template-columns: 1fr 1fr; }
+  .split { grid-template-columns: 1fr; gap: 36px; }
+}
+@media (max-width: 640px) {
+  section { padding: 64px 0; }
+  .g2, .g3, .g4 { grid-template-columns: 1fr; }
+  .nav ul { display: none; }
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ateş Ocakbaşı — Demo | Rotaweb</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root { --bg:#100c0a; --fg:#f4ece4; --muted:#a39385; --accent:#ff6a2b; --accent-ink:#100c0a; --card:#1a1411; --line:#2c221d; --radius:4px; --font-head:"Bebas Neue",sans-serif; --font-body:"Inter",sans-serif; }
+  header { position:absolute; left:0; right:0; z-index:5; }
+  .brand { font-size:32px; letter-spacing:.06em; font-weight:400; } .brand span { color:var(--accent); }
+  .hero { min-height:100vh; display:flex; align-items:center; background:radial-gradient(ellipse at 70% 60%, rgba(255,106,43,.25), transparent 60%), linear-gradient(90deg, rgba(16,12,10,.95) 30%, rgba(16,12,10,.3)), url(https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=70&auto=format&fit=crop) center/cover; }
+  .hero h1 { font-size:clamp(72px,13vw,190px); line-height:.82; font-weight:400; letter-spacing:.01em; }
+  .hero h1 span { color:transparent; -webkit-text-stroke:2px var(--accent); }
+  .hero p { max-width:440px; margin:26px 0 34px; color:#d2c4b7; font-size:17px; }
+  .h2 { font-size:clamp(48px,7vw,88px); font-weight:400; letter-spacing:.01em; line-height:.9; }
+  .dish { position:relative; overflow:hidden; border-radius:6px; aspect-ratio:3/4; background:var(--card); }
+  .dish img { width:100%; height:100%; transition:transform .7s, opacity .4s; opacity:.85; }
+  .dish:hover img { transform:scale(1.08); opacity:1; }
+  .dish .cap { position:absolute; inset:auto 0 0; padding:22px; background:linear-gradient(transparent, rgba(0,0,0,.9)); display:flex; justify-content:space-between; align-items:flex-end; }
+  .dish h3 { font-size:34px; font-weight:400; letter-spacing:.02em; } .dish b { font:400 30px var(--font-head); color:var(--accent); }
+  .grill { display:grid; grid-template-columns:repeat(2,1fr); gap:0 64px; }
+  .gi { display:flex; justify-content:space-between; gap:16px; padding:20px 0; border-bottom:1px solid var(--line); transition:color .2s; }
+  .gi:hover { color:var(--accent); } .gi h4 { font:400 28px var(--font-head); letter-spacing:.03em; } .gi small { color:var(--muted); display:block; font-size:14px; } .gi b { font:400 26px var(--font-head); }
+  .story { display:grid; grid-template-columns:1fr 1fr; min-height:520px; }
+  .story .ph { background:url(https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=70&auto=format&fit=crop) center/cover; }
+  .story .tx { padding:72px 56px; background:var(--card); display:flex; flex-direction:column; justify-content:center; }
+  .res { border:1px solid var(--accent); padding:56px; text-align:center; background:radial-gradient(ellipse at top, rgba(255,106,43,.14), transparent 70%); }
+  .res form { display:grid; grid-template-columns:repeat(3,1fr) auto; gap:12px; margin-top:32px; text-align:left; }
+  @media (max-width:860px){ .grill, .story { grid-template-columns:1fr; } .story .ph { min-height:300px; } .story .tx { padding:44px 24px; } .res { padding:32px 20px; } .res form { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="demo-bar">Bu bir <b>Rotaweb</b> demo sitesidir. İşletmeniz için benzerini yaptırın → <a href="../../#iletisim">Teklif al</a></div>
+<header><nav class="wrap nav">
+  <a class="brand" href="#">ATEŞ<span>.</span></a>
+  <ul><li><a href="#imza">İmza tabaklar</a></li><li><a href="#menu">Menü</a></li><li><a href="#hikaye">Hikâye</a></li></ul>
+  <a class="btn btn-accent" href="#rezervasyon">Rezervasyon</a>
+</nav></header>
+
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">Ocakbaşı · Karaköy</span>
+  <h1>KÖZÜN<br><span>RUHU</span></h1>
+  <p>Meşe kömüründe, ustasının elinde 40 yıllık tarifle pişen etler. Her akşam 18:00'den itibaren.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-accent" href="#rezervasyon">Masa ayırt</a><a class="btn btn-line" href="#menu">Menüyü incele</a></div>
+</div></section>
+
+<section id="imza"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px"><h2 class="h2">İMZA<br>TABAKLAR</h2><p class="lead">Şefimizin seçtiği, ocakbaşının en çok sevilen üç lezzeti.</p></div>
+  <div class="grid g3">
+    <div class="dish"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=70&auto=format&fit=crop" alt="Tabak" loading="lazy"><div class="cap"><h3>ADANA DÜRÜM</h3><b>₺420</b></div></div>
+    <div class="dish"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&q=70&auto=format&fit=crop" alt="Restoran" loading="lazy"><div class="cap"><h3>KUZU PİRZOLA</h3><b>₺780</b></div></div>
+    <div class="dish" style="background:linear-gradient(160deg,#3a1a0c,#100c0a);display:grid;place-items:center;text-align:center;padding:24px"><div><div style="font:400 90px var(--font-head);color:var(--accent);line-height:1">40</div><div style="font:400 30px var(--font-head);letter-spacing:.04em">YILLIK USTALIK</div><p class="muted" style="margin-top:10px">Tariflerimiz üç kuşaktır aynı ocakta.</p></div></div>
+  </div>
+</div></section>
+
+<section id="menu" style="padding-top:0"><div class="wrap">
+  <h2 class="h2" style="margin-bottom:28px">OCAKTAN</h2>
+  <div class="grill">
+    <div class="gi"><div><h4>ADANA KEBAP</h4><small>Zırh kıyması, közlenmiş biber</small></div><b>₺380</b></div>
+    <div class="gi"><div><h4>KUZU ŞİŞ</h4><small>Kuzu but, sumaklı soğan</small></div><b>₺460</b></div>
+    <div class="gi"><div><h4>ÇÖP ŞİŞ</h4><small>Lavaş arası, domates</small></div><b>₺340</b></div>
+    <div class="gi"><div><h4>KÜNEFE</h4><small>Hatay peyniri, Antep fıstığı</small></div><b>₺220</b></div>
+    <div class="gi"><div><h4>İÇLİ KÖFTE</h4><small>Közde, 3 adet</small></div><b>₺260</b></div>
+    <div class="gi"><div><h4>ATEŞ TABAĞI</h4><small>2 kişilik karışık ızgara</small></div><b>₺1.250</b></div>
+  </div>
+</div></section>
+
+<section id="hikaye" style="padding:0"><div class="story">
+  <div class="ph"></div>
+  <div class="tx"><span class="eyebrow">Hikâyemiz</span><h2 class="h2" style="font-size:clamp(42px,5vw,64px)">1984'TEN BERİ<br>AYNI ATEŞ</h2><p class="lead" style="margin-top:16px">Gaziantep'ten İstanbul'a taşınan küçük bir ocak, bugün şehrin en çok konuşulan ocakbaşılarından biri.</p></div>
+</div></section>
+
+<section id="rezervasyon"><div class="wrap"><div class="res">
+  <h2 class="h2">MASANIZ HAZIR</h2><p class="lead" style="margin:10px auto 0">Hafta sonları için en az 2 gün önceden rezervasyon öneriyoruz.</p>
+  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Alındı ✓'">
+    <label class="field">Tarih<input type="date"></label>
+    <label class="field">Saat<select><option>19:00</option><option>20:30</option><option>22:00</option></select></label>
+    <label class="field">Kişi<select><option>2</option><option>4</option><option>6+</option></select></label>
+    <button class="btn btn-accent" style="align-self:end">Ayırt</button>
+  </form>
+</div></div></section>
+<footer class="demo-foot"><div class="wrap"><span>© Ateş Ocakbaşı — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+</body>
+</html>

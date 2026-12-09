@@ -115,6 +115,19 @@
   .project-meta p { color: var(--muted); font-size: 14px; }
   .tag { font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); white-space: nowrap; }
 
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 40px; }
+  .filters button { font: 500 14px "Inter", sans-serif; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; transition: .15s; }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .demos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; margin-top: 32px; }
+  .demo.hide { display: none; }
+  .demo-thumb { aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; position: relative; background: var(--bg); border: 1px solid var(--line); transition: transform .3s, box-shadow .3s; }
+  .demo-thumb iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .demo-open { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20,20,26,.55); color: #fff; font-weight: 600; opacity: 0; transition: opacity .25s; }
+  .demo:hover .demo-thumb { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(20,20,26,.14); }
+  .demo:hover .demo-open { opacity: 1; }
+  @media (max-width: 960px) { .demos { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 720px) { .demos { grid-template-columns: 1fr; } }
   /* Process */
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 52px; counter-reset: step; }
   .step { padding: 28px 24px; border-top: 2px solid var(--ink); }
@@ -297,29 +310,87 @@
     <div class="wrap">
       <div class="work-head">
         <div>
-          <span class="eyebrow">Çalışmalar</span>
-          <h2 class="section-title reveal">Konsept çalışmalar</h2>
-          <p class="section-lead reveal">Farklı sektörler için hazırladığım tasarım örnekleri. Sizin markanıza özel olanı birlikte tasarlayalım.</p>
+          <span class="eyebrow">Örnek siteler</span>
+          <h2 class="section-title reveal">9 sektörde 18 örnek site</h2>
+          <p class="section-lead reveal">Her sektör için farklı tarzda hazırladığım demo siteler. Kartlara tıklayıp canlı olarak gezebilirsiniz.</p>
         </div>
-        <a href="#iletisim" class="btn btn-ghost">Sıradaki proje sizinki olsun</a>
+        <a href="#iletisim" class="btn btn-ghost">Sıradaki site sizinki olsun</a>
       </div>
-      <div class="projects">
-        <!-- Proje görsellerinizi eklemek için .project-thumb içine <img src="proje1.jpg" alt="..."> koyun -->
-        <a class="project reveal" href="#iletisim">
-          <div class="project-thumb t1"><div class="screen"><div class="sk title" style="width:55%"></div><div class="sk line"></div><div class="sk hero-img" style="height:70px"></div></div></div>
-          <div class="project-meta"><div><h3>Nova Butik</h3><p>Konsept · E-ticaret sitesi</p></div><span class="tag">Shopify</span></div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">Tümü</button><button data-f="emlak">Emlak</button><button data-f="hukuk">Avukatlık</button><button data-f="yeme">Restoran / Kafe</button><button data-f="dis">Diş Kliniği</button><button data-f="saglik">Sağlık</button><button data-f="yapi">Mimarlık / İnşaat</button><button data-f="guzellik">Güzellik</button><button data-f="spor">Spor</button><button data-f="dovme">Dövme</button>
+      </div>
+      <div class="demos">
+        <a class="demo reveal" data-s="emlak" href="ornekler/emlak-kuzey/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/emlak-kuzey/" loading="lazy" tabindex="-1" aria-hidden="true" title="Kuzey Emlak önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Kuzey Emlak</h3><p>Emlak · İlan arama ve listeleme</p></div><span class="tag">Açık tema</span></div>
         </a>
-        <a class="project reveal" href="#iletisim">
-          <div class="project-thumb t2"><div class="screen"><div class="sk title" style="width:65%"></div><div class="sk line"></div><div class="sk-row"><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div></div></div></div>
-          <div class="project-meta"><div><h3>Yalın Mimarlık</h3><p>Konsept · Kurumsal site</p></div><span class="tag">WordPress</span></div>
+        <a class="demo reveal" data-s="emlak" href="ornekler/emlak-vadi/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/emlak-vadi/" loading="lazy" tabindex="-1" aria-hidden="true" title="Vadi Gayrimenkul önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Vadi Gayrimenkul</h3><p>Emlak · Lüks konut koleksiyonu</p></div><span class="tag">Karanlık tema</span></div>
         </a>
-        <a class="project reveal" href="#iletisim">
-          <div class="project-thumb t3"><div class="screen"><div class="sk title" style="width:45%"></div><div class="sk line" style="width:80%"></div><div class="sk line" style="width:60%"></div></div></div>
-          <div class="project-meta"><div><h3>Mola Kafe</h3><p>Konsept · Landing page</p></div><span class="tag">Webflow</span></div>
+        <a class="demo reveal" data-s="hukuk" href="ornekler/avukat-demirkaya/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/avukat-demirkaya/" loading="lazy" tabindex="-1" aria-hidden="true" title="Demir & Kaya Hukuk önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Demir &amp; Kaya Hukuk</h3><p>Avukatlık · Hukuk bürosu sitesi</p></div><span class="tag">Klasik</span></div>
         </a>
-        <a class="project reveal" href="#iletisim">
-          <div class="project-thumb t4"><div class="screen"><div class="sk title" style="width:50%"></div><div class="sk-row"><div class="sk" style="height:40px"></div><div class="sk" style="height:40px"></div><div class="sk" style="height:40px"></div></div><div class="sk line"></div></div></div>
-          <div class="project-meta"><div><h3>Dentaplus Klinik</h3><p>Konsept · Randevu sitesi</p></div><span class="tag">Figma</span></div>
+        <a class="demo reveal" data-s="hukuk" href="ornekler/avukat-yildiz/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/avukat-yildiz/" loading="lazy" tabindex="-1" aria-hidden="true" title="Av. Elif Yıldız önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Av. Elif Yıldız</h3><p>Avukatlık · Bireysel avukat sitesi</p></div><span class="tag">Karanlık tema</span></div>
+        </a>
+        <a class="demo reveal" data-s="yeme" href="ornekler/kafe-mola/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/kafe-mola/" loading="lazy" tabindex="-1" aria-hidden="true" title="Mola Kafe önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Mola Kafe</h3><p>Restoran / Kafe · Menü ve rezervasyon</p></div><span class="tag">Sıcak tonlar</span></div>
+        </a>
+        <a class="demo reveal" data-s="yeme" href="ornekler/restoran-ates/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/restoran-ates/" loading="lazy" tabindex="-1" aria-hidden="true" title="Ateş Ocakbaşı önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Ateş Ocakbaşı</h3><p>Restoran / Kafe · Restoran ve rezervasyon</p></div><span class="tag">Karanlık tema</span></div>
+        </a>
+        <a class="demo reveal" data-s="dis" href="ornekler/klinik-dentaplus/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/klinik-dentaplus/" loading="lazy" tabindex="-1" aria-hidden="true" title="Dentaplus önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Dentaplus</h3><p>Diş Kliniği · Genel diş sağlığı, randevu</p></div><span class="tag">Açık tema</span></div>
+        </a>
+        <a class="demo reveal" data-s="dis" href="ornekler/dis-gulus/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/dis-gulus/" loading="lazy" tabindex="-1" aria-hidden="true" title="Gülüş Estetik Diş önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Gülüş Estetik Diş</h3><p>Diş Kliniği · Estetik diş, gülüş tasarımı</p></div><span class="tag">Modern</span></div>
+        </a>
+        <a class="demo reveal" data-s="saglik" href="ornekler/klinik-sifa/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/klinik-sifa/" loading="lazy" tabindex="-1" aria-hidden="true" title="Şifa Tıp Merkezi önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Şifa Tıp Merkezi</h3><p>Sağlık · Tıp merkezi, bölümler</p></div><span class="tag">Kurumsal</span></div>
+        </a>
+        <a class="demo reveal" data-s="saglik" href="ornekler/diyetisyen-ece/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/diyetisyen-ece/" loading="lazy" tabindex="-1" aria-hidden="true" title="Dyt. Ece Sağlam önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Dyt. Ece Sağlam</h3><p>Sağlık · Diyetisyen, VKİ hesaplama</p></div><span class="tag">Doğal tonlar</span></div>
+        </a>
+        <a class="demo reveal" data-s="yapi" href="ornekler/mimarlik-form/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/mimarlik-form/" loading="lazy" tabindex="-1" aria-hidden="true" title="Form Mimarlık önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Form Mimarlık</h3><p>Mimarlık / İnşaat · Mimarlık ofisi portfolyosu</p></div><span class="tag">Minimal</span></div>
+        </a>
+        <a class="demo reveal" data-s="yapi" href="ornekler/insaat-yapitas/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/insaat-yapitas/" loading="lazy" tabindex="-1" aria-hidden="true" title="Yapıtaş İnşaat önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Yapıtaş İnşaat</h3><p>Mimarlık / İnşaat · İnşaat firması, projeler</p></div><span class="tag">Endüstriyel</span></div>
+        </a>
+        <a class="demo reveal" data-s="guzellik" href="ornekler/guzellik-lavin/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/guzellik-lavin/" loading="lazy" tabindex="-1" aria-hidden="true" title="Lavin Güzellik önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Lavin Güzellik</h3><p>Güzellik / Bakım · Güzellik salonu, paketler</p></div><span class="tag">Zarif</span></div>
+        </a>
+        <a class="demo reveal" data-s="guzellik" href="ornekler/berber-usta/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/berber-usta/" loading="lazy" tabindex="-1" aria-hidden="true" title="Usta Barber Club önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Usta Barber Club</h3><p>Güzellik / Bakım · Erkek kuaförü</p></div><span class="tag">Karanlık tema</span></div>
+        </a>
+        <a class="demo reveal" data-s="spor" href="ornekler/spor-guc/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/spor-guc/" loading="lazy" tabindex="-1" aria-hidden="true" title="Güç Fitness önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Güç Fitness</h3><p>Spor / Wellness · Spor salonu, üyelik</p></div><span class="tag">Karanlık tema</span></div>
+        </a>
+        <a class="demo reveal" data-s="spor" href="ornekler/yoga-denge/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/yoga-denge/" loading="lazy" tabindex="-1" aria-hidden="true" title="Denge Yoga & Pilates önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Denge Yoga &amp; Pilates</h3><p>Spor / Wellness · Stüdyo, ders programı</p></div><span class="tag">Doğal tonlar</span></div>
+        </a>
+        <a class="demo reveal" data-s="dovme" href="ornekler/dovme-murekkep/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/dovme-murekkep/" loading="lazy" tabindex="-1" aria-hidden="true" title="Mürekkep Atölye önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>Mürekkep Atölye</h3><p>Dövme Stüdyosu · Brutalist stüdyo sitesi</p></div><span class="tag">Karanlık tema</span></div>
+        </a>
+        <a class="demo reveal" data-s="dovme" href="ornekler/dovme-iz/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="ornekler/dovme-iz/" loading="lazy" tabindex="-1" aria-hidden="true" title="İz Tattoo Studio önizleme"></iframe><span class="demo-open">Siteyi aç ↗</span></div>
+          <div class="project-meta"><div><h3>İz Tattoo Studio</h3><p>Dövme Stüdyosu · Minimal, editoryal</p></div><span class="tag">Açık tema</span></div>
         </a>
       </div>
     </div>
@@ -438,6 +509,14 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  const fitThumbs = () => document.querySelectorAll(".demo-thumb").forEach(th => { const fr = th.querySelector("iframe"); fr.style.transform = "scale(" + (th.clientWidth / 1280) + ")"; });
+  addEventListener("resize", fitThumbs); fitThumbs();
+  document.querySelectorAll("#filters button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll(".demo").forEach(d => d.classList.toggle("hide", b.dataset.f !== "all" && d.dataset.s !== b.dataset.f));
+    fitThumbs();
+  }));
 
   document.getElementById("contactForm").addEventListener("submit", e => {
     e.preventDefault();
