@@ -178,6 +178,11 @@
   textarea { resize: vertical; min-height: 120px; }
   form .btn-primary { background: var(--lime); color: var(--ink); justify-content: center; }
   .form-note { font-size: 13px; color: #8d8d9c; text-align: center; }
+  .form-status { font-size: 14px; text-align: center; min-height: 0; margin: 0; }
+  .form-status.ok { color: #c9f24d; }
+  .form-status.err { color: #ff8a8a; }
+  form button[disabled] { opacity: .6; cursor: wait; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
   footer { background: var(--ink); color: #8d8d9c; border-top: 1px solid #24242e; padding: 28px 0; font-size: 14px; }
   .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -483,6 +488,8 @@
         </label>
         <label>Your message<textarea name="mesaj" required placeholder="Tell me briefly about your project..."></textarea></label>
         <button type="submit" class="btn btn-primary">Send Message →</button>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         <p class="form-note">Your details are only used to get back to you.</p>
       </form>
     </div>
@@ -497,7 +504,7 @@
 </footer>
 
 <script>
-  // Contact email (the form opens a draft email to this address)
+  // Form messages are delivered to this address (FormSubmit)
   const CONTACT_EMAIL = "ardacemal33@gmail.com";
 
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -523,12 +530,28 @@
     fitThumbs();
   }));
 
-  document.getElementById("contactForm").addEventListener("submit", e => {
+  document.getElementById("contactForm").addEventListener("submit", async e => {
     e.preventDefault();
-    const f = new FormData(e.target);
-    const subject = `Rotaweb | Website enquiry: ${f.get("tur")}`;
-    const body = `Name: ${f.get("ad")}\nEmail: ${f.get("eposta")}\nWebsite type: ${f.get("tur")}\n\n${f.get("mesaj")}`;
-    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const form = e.target, btn = form.querySelector("button[type=submit]"), st = document.getElementById("formStatus");
+    const f = new FormData(form);
+    if (f.get("_honey")) return;
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Sending…"; st.className = "form-status"; st.textContent = "";
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/" + CONTACT_EMAIL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          "Name": f.get("ad"), "Email": f.get("eposta"), "Website type": f.get("tur"), "Message": f.get("mesaj"),
+          _replyto: f.get("eposta"), _subject: "Rotaweb | New enquiry (EN): " + f.get("tur"), _template: "table", _captcha: "false"
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.status);
+      form.reset(); st.className = "form-status ok"; st.textContent = "Thank you! Your message has reached me, I'll get back to you soon.";
+    } catch (err) {
+      st.className = "form-status err"; st.textContent = "Your message could not be sent. Please email ardacemal33@gmail.com directly.";
+    } finally { btn.disabled = false; btn.textContent = label; }
   });
 </script>
 </body>
