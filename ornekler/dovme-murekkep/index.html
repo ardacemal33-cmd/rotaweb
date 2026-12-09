@@ -2,8 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://formsubmit.co; frame-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Mürekkep Atölye — Demo | Rotaweb</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/fonts/anton_space-mono.css">
 <link rel="stylesheet" href="../base.css">
 <style>
   :root { --bg:#0c0c0c; --fg:#ede8e0; --muted:#8c867c; --accent:#e63b2e; --accent-ink:#0c0c0c; --card:#141414; --line:#2a2a2a; --radius:0; --font-head:"Anton",sans-serif; --font-body:"Space Mono",monospace; }
@@ -74,13 +76,14 @@
 
 <section id="randevu" style="padding-top:0"><div class="wrap"><div class="cta-box">
   <div><h2 class="h2" style="font-size:clamp(44px,6vw,80px)">Fikrin<br>var mı?</h2><p class="muted" style="margin-top:16px">Formu doldurun, sanatçınız 48 saat içinde dönüş yapsın. 18 yaş altına hizmet verilmez.</p></div>
-  <form class="grid" onsubmit="event.preventDefault();this.querySelector('button').textContent='Gönderildi ✓'">
+  <form class="grid" data-demo data-done="Gönderildi ✓">
     <label class="field">Ad<input placeholder="Adınız"></label>
     <label class="field">Bölge &amp; boyut<input placeholder="ör. önkol, 10 cm"></label>
     <label class="field">Fikriniz<textarea rows="3" placeholder="Kısaca anlatın"></textarea></label>
     <button class="btn btn-accent" style="justify-content:center">Gönder →</button>
   </form>
 </div></div></section>
-<footer class="demo-foot"><div class="wrap"><span>© Mürekkep Atölye — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+<footer class="demo-foot"><div class="wrap"><span>© Mürekkep Atölye — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a> · <a href="../../gizlilik/">Gizlilik</a></span></div></footer>
+<script src="../demo.js"></script>
 </body>
 </html>

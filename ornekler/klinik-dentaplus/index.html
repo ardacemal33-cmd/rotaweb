@@ -2,8 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://formsubmit.co; frame-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Dentaplus Diş Kliniği — Demo | Rotaweb</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/fonts/outfit.css">
 <link rel="stylesheet" href="../base.css">
 <style>
   :root { --bg:#ffffff; --fg:#0c2b2e; --muted:#5a7375; --accent:#0fa3a3; --accent-ink:#fff; --card:#f1f8f8; --line:#dcecec; --radius:16px; --font-head:"Outfit",sans-serif; --font-body:"Outfit",sans-serif; }
@@ -72,12 +74,13 @@
 
 <section id="randevu" style="padding-top:0"><div class="wrap"><div class="book split">
   <div><span class="eyebrow" style="color:#7fe0e0">Online randevu</span><h2 class="h2">Size en uygun saati seçin</h2><p style="color:#a9c4c6">Randevu talebiniz 30 dakika içinde telefonla onaylanır.</p></div>
-  <form class="grid" onsubmit="event.preventDefault();this.querySelector('button').textContent='Talebiniz alındı ✓'">
+  <form class="grid" data-demo data-done="Talebiniz alındı ✓">
     <div class="grid g2"><label class="field">Ad Soyad<input placeholder="Adınız"></label><label class="field">Telefon<input placeholder="05XX XXX XX XX"></label></div>
     <div class="grid g2"><label class="field">Tedavi<select><option>Muayene</option><option>İmplant</option><option>Şeffaf plak</option><option>Beyazlatma</option></select></label><label class="field">Tarih<input type="date"></label></div>
     <button class="btn btn-accent" style="justify-content:center">Randevu talep et</button>
   </form>
 </div></div></section>
-<footer class="demo-foot"><div class="wrap"><span>© Dentaplus Diş Kliniği — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+<footer class="demo-foot"><div class="wrap"><span>© Dentaplus Diş Kliniği — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a> · <a href="../../gizlilik/">Gizlilik</a></span></div></footer>
+<script src="../demo.js"></script>
 </body>
 </html>

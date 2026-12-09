@@ -2,8 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://formsubmit.co; frame-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Vadi Gayrimenkul — Demo | Rotaweb</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/fonts/cormorant-garamond_manrope.css">
 <link rel="stylesheet" href="../base.css">
 <style>
   :root { --bg:#0e0e0d; --fg:#efe9df; --muted:#9d968a; --accent:#d4b483; --accent-ink:#0e0e0d; --card:#181816; --line:#2a2925; --radius:2px; --font-head:"Cormorant Garamond",serif; --font-body:"Manrope",sans-serif; }
@@ -69,13 +71,14 @@
 
 <section id="iletisim"><div class="wrap split">
   <div><span class="eyebrow">Özel danışmanlık</span><h2 class="h2" style="font-weight:500;font-size:clamp(34px,5vw,56px)">Gizlilik içinde, size özel.</h2><p class="lead">Portföyümüzün %60'ı hiçbir platformda yayınlanmaz. Kriterlerinizi paylaşın, size uygun mülkleri bizzat sunalım.</p></div>
-  <form class="grid" onsubmit="event.preventDefault()">
+  <form class="grid" data-demo>
     <label class="field">Ad Soyad<input placeholder="Adınız"></label>
     <label class="field">Telefon<input placeholder="05XX XXX XX XX"></label>
     <label class="field">Bütçe aralığı<select><option>€1M – €2M</option><option>€2M – €5M</option><option>€5M+</option></select></label>
     <button class="btn btn-accent">Randevu talep et</button>
   </form>
 </div></section>
-<footer class="demo-foot"><div class="wrap"><span>© Vadi Gayrimenkul — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+<footer class="demo-foot"><div class="wrap"><span>© Vadi Gayrimenkul — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a> · <a href="../../gizlilik/">Gizlilik</a></span></div></footer>
+<script src="../demo.js"></script>
 </body>
 </html>

@@ -2,8 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://formsubmit.co; frame-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Yapıtaş İnşaat — Demo | Rotaweb</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/fonts/barlow-condensed_barlow.css">
 <link rel="stylesheet" href="../base.css">
 <style>
   :root { --bg:#ffffff; --fg:#14171c; --muted:#5c6470; --accent:#f5b400; --accent-ink:#14171c; --card:#f4f5f7; --line:#e3e6ea; --radius:4px; --font-head:"Barlow Condensed",sans-serif; --font-body:"Barlow",sans-serif; }
@@ -72,12 +74,13 @@
 
 <section id="teklif" style="padding-top:0"><div class="wrap"><div class="quote">
   <div><span class="eyebrow" style="color:var(--accent)">Ücretsiz keşif</span><h2 class="h2">Projenizi konuşalım</h2><p style="color:#b6bcc6">Mühendislerimiz 48 saat içinde yerinde keşif yapıp detaylı teklif sunar.</p></div>
-  <form class="grid" onsubmit="event.preventDefault();this.querySelector('button').textContent='Talebiniz alındı ✓'">
+  <form class="grid" data-demo data-done="Talebiniz alındı ✓">
     <label class="field">Ad Soyad<input placeholder="Adınız"></label>
     <div class="grid g2"><label class="field">Telefon<input placeholder="05XX XXX XX XX"></label><label class="field">Proje tipi<select><option>Kentsel dönüşüm</option><option>Konut</option><option>Ticari</option><option>Güçlendirme</option></select></label></div>
     <button class="btn btn-accent" style="justify-content:center">Keşif talep et</button>
   </form>
 </div></div></section>
-<footer class="demo-foot"><div class="wrap"><span>© Yapıtaş İnşaat — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+<footer class="demo-foot"><div class="wrap"><span>© Yapıtaş İnşaat — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a> · <a href="../../gizlilik/">Gizlilik</a></span></div></footer>
+<script src="../demo.js"></script>
 </body>
 </html>

@@ -2,8 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://formsubmit.co; frame-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Dyt. Ece Sağlam — Demo | Rotaweb</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/fonts/dm-serif-display_manrope.css">
 <link rel="stylesheet" href="../base.css">
 <style>
   :root { --bg:#fbfcf7; --fg:#1f2d1f; --muted:#5f6d5c; --accent:#3f8f4f; --accent-ink:#fff; --card:#fff; --line:#e3e9dc; --radius:14px; --font-head:"DM Serif Display",serif; --font-body:"Manrope",sans-serif; }
@@ -72,13 +74,7 @@
     <a class="recipe" href="#"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&q=70&auto=format&fit=crop" alt="Salata kasesi" loading="lazy"><div class="cap"><b>Nohutlu Akdeniz kasesi</b><p class="muted" style="font-size:14px">15 dk · 510 kcal</p></div></a>
   </div>
 </div></section>
-<footer class="demo-foot"><div class="wrap"><span>© Dyt. Ece Sağlam — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
-<script>
-  const h=document.getElementById('h'), w=document.getElementById('w');
-  const upd=()=>{ document.getElementById('hv').textContent=h.value; document.getElementById('wv').textContent=w.value;
-    const b=w.value/((h.value/100)**2); document.getElementById('bmi').textContent=b.toFixed(1).replace('.',',');
-    document.getElementById('cat').textContent = b<18.5?'Zayıf':b<25?'Normal':b<30?'Fazla kilolu':'Obez'; };
-  h.oninput=w.oninput=upd; upd();
-</script>
+<footer class="demo-foot"><div class="wrap"><span>© Dyt. Ece Sağlam — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a> · <a href="../../gizlilik/">Gizlilik</a></span></div></footer>
+<script src="script.js"></script>
 </body>
 </html>

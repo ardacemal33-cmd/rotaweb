@@ -1,0 +1,27 @@
+:root { --ink:#14141a; --muted:#5c5c6b; --line:#e7e5df; --bg:#f7f6f2; --accent:#3b2fd6; --lime:#c9f24d; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { -webkit-text-size-adjust:100%; }
+body { font-family:"Inter",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px; }
+a { color:var(--accent); }
+.wrap { width:min(820px, 100% - 48px); margin-inline:auto; }
+header { border-bottom:1px solid var(--line); background:rgba(247,246,242,.9); position:sticky; top:0; backdrop-filter:blur(8px); }
+.nav { display:flex; align-items:center; justify-content:space-between; height:68px; }
+.logo { display:flex; align-items:center; gap:10px; font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:20px; color:var(--ink); text-decoration:none; }
+.logo svg { width:32px; height:32px; } .logo b { color:var(--accent); }
+.nav-end { display:flex; gap:12px; align-items:center; font-size:14px; font-weight:500; }
+.nav-end a { color:var(--muted); text-decoration:none; } .nav-end a:hover { color:var(--ink); }
+.lang { border:1px solid var(--line); border-radius:999px; padding:6px 12px; }
+main { padding:56px 0 80px; }
+.eyebrow { font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+h1 { font-family:"Space Grotesk",sans-serif; font-size:clamp(32px,5vw,46px); line-height:1.1; margin:10px 0 12px; }
+.meta { color:var(--muted); font-size:14px; margin-bottom:36px; }
+h2 { font-family:"Space Grotesk",sans-serif; font-size:22px; margin:40px 0 10px; }
+p, li { color:#33333d; } p + p { margin-top:10px; }
+ul { padding-left:22px; margin-top:8px; } li { margin:4px 0; }
+table { width:100%; border-collapse:collapse; margin-top:12px; font-size:15px; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+th, td { text-align:left; padding:10px 14px; border-top:1px solid var(--line); vertical-align:top; }
+th { background:#efeee9; border-top:none; font-weight:600; }
+.box { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin-top:12px; }
+footer { border-top:1px solid var(--line); padding:28px 0; font-size:14px; color:var(--muted); }
+footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+@media (max-width:640px) { table, thead, tbody, tr, th, td { display:block; } th { display:none; } td { border-top:none; padding:4px 14px; } tr { border-top:1px solid var(--line); padding:8px 0; } td:first-child { font-weight:600; } }

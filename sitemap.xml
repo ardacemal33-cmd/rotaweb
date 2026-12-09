@@ -20,4 +20,6 @@
   <url><loc>https://rotawebstudio.com/ornekler/restoran-ates/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
   <url><loc>https://rotawebstudio.com/ornekler/spor-guc/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
   <url><loc>https://rotawebstudio.com/ornekler/yoga-denge/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
+  <url><loc>https://rotawebstudio.com/gizlilik/</loc><lastmod>2026-12-09</lastmod><priority>0.3</priority><xhtml:link rel="alternate" hreflang="tr" href="https://rotawebstudio.com/gizlilik/"/><xhtml:link rel="alternate" hreflang="en" href="https://rotawebstudio.com/en/privacy/"/></url>
+  <url><loc>https://rotawebstudio.com/en/privacy/</loc><lastmod>2026-12-09</lastmod><priority>0.3</priority><xhtml:link rel="alternate" hreflang="tr" href="https://rotawebstudio.com/gizlilik/"/><xhtml:link rel="alternate" hreflang="en" href="https://rotawebstudio.com/en/privacy/"/></url>
 </urlset>

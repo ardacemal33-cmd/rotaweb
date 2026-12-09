@@ -2,8 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://formsubmit.co; frame-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Ateş Ocakbaşı — Demo | Rotaweb</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/fonts/bebas-neue_inter.css">
 <link rel="stylesheet" href="../base.css">
 <style>
   :root { --bg:#100c0a; --fg:#f4ece4; --muted:#a39385; --accent:#ff6a2b; --accent-ink:#100c0a; --card:#1a1411; --line:#2c221d; --radius:4px; --font-head:"Bebas Neue",sans-serif; --font-body:"Inter",sans-serif; }
@@ -73,13 +75,14 @@
 
 <section id="rezervasyon"><div class="wrap"><div class="res">
   <h2 class="h2">MASANIZ HAZIR</h2><p class="lead" style="margin:10px auto 0">Hafta sonları için en az 2 gün önceden rezervasyon öneriyoruz.</p>
-  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Alındı ✓'">
+  <form data-demo data-done="Alındı ✓">
     <label class="field">Tarih<input type="date"></label>
     <label class="field">Saat<select><option>19:00</option><option>20:30</option><option>22:00</option></select></label>
     <label class="field">Kişi<select><option>2</option><option>4</option><option>6+</option></select></label>
     <button class="btn btn-accent" style="align-self:end">Ayırt</button>
   </form>
 </div></div></section>
-<footer class="demo-foot"><div class="wrap"><span>© Ateş Ocakbaşı — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
+<footer class="demo-foot"><div class="wrap"><span>© Ateş Ocakbaşı — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a> · <a href="../../gizlilik/">Gizlilik</a></span></div></footer>
+<script src="../demo.js"></script>
 </body>
 </html>

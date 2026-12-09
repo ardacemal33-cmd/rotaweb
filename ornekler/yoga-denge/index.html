@@ -2,8 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://formsubmit.co; frame-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Denge Yoga & Pilates — Demo | Rotaweb</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/fonts/lora_nunito-sans.css">
 <link rel="stylesheet" href="../base.css">
 <style>
   :root { --bg:#f2f1ea; --fg:#2f3a2f; --muted:#6f7a6c; --accent:#6b8f71; --accent-ink:#fff; --card:#fbfaf5; --line:#dfe2d5; --radius:999px; --font-head:"Lora",serif; --font-body:"Nunito Sans",sans-serif; }
@@ -65,7 +67,7 @@
   <div><h2 class="h2" style="font-weight:500">Yeni misiniz? İlk dersiniz bizden.</h2><p style="opacity:.85">Sonrasında 4 derslik başlangıç paketi yalnızca ₺1.600.</p></div>
   <div style="justify-self:end"><a class="btn" href="#">Ücretsiz dersimi ayırt</a></div>
 </div></div></section>
-<footer class="demo-foot"><div class="wrap"><span>© Denge Yoga &amp; Pilates — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
-<script>document.querySelectorAll('.days button').forEach(b=>b.onclick=()=>document.querySelectorAll('.days button').forEach(x=>x.classList.toggle('on',x===b)));</script>
+<footer class="demo-foot"><div class="wrap"><span>© Denge Yoga &amp; Pilates — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a> · <a href="../../gizlilik/">Gizlilik</a></span></div></footer>
+<script src="script.js"></script>
 </body>
 </html>

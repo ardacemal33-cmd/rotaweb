@@ -2,8 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://formsubmit.co; frame-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Mola Kafe — Demo | Rotaweb</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/fonts/fraunces_dm-sans.css">
 <link rel="stylesheet" href="../base.css">
 <style>
   :root { --bg:#f6efe4; --fg:#2b1d14; --muted:#7a6656; --accent:#c4562a; --accent-ink:#fff; --card:#fffaf2; --line:#e8dccb; --radius:999px; --font-head:"Fraunces",serif; --font-body:"DM Sans",sans-serif; }
@@ -91,18 +93,14 @@
 
 <section id="ziyaret" style="padding-top:0"><div class="wrap"><div class="info split">
   <div><span class="eyebrow">Bizi ziyaret edin</span><h2 class="h2">Moda Caddesi No: 00, Kadıköy</h2><p class="lead">Hafta içi 08:00 – 22:00 · Hafta sonu 09:00 – 23:00</p></div>
-  <form class="grid" onsubmit="event.preventDefault();this.querySelector('button').textContent='Talebiniz alındı ✓'">
+  <form class="grid" data-demo data-done="Talebiniz alındı ✓">
     <div class="grid g2"><label class="field">Tarih<input type="date"></label><label class="field">Kişi<select><option>2 kişi</option><option>4 kişi</option><option>6+ kişi</option></select></label></div>
     <label class="field">Telefon<input placeholder="05XX XXX XX XX"></label>
     <button class="btn btn-accent" style="justify-content:center">Masa ayırt</button>
   </form>
 </div></div></section>
-<footer class="demo-foot"><div class="wrap"><span>© Mola Kafe — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a></span></div></footer>
-<script>
-  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
-    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
-    document.querySelectorAll('.menu').forEach(m => m.classList.toggle('hidden', m.dataset.p !== b.dataset.t));
-  });
-</script>
+<footer class="demo-foot"><div class="wrap"><span>© Mola Kafe — Demo</span><span>Tasarım: <a href="../../">Rotaweb</a> · <a href="../../gizlilik/">Gizlilik</a></span></div></footer>
+<script src="script.js"></script>
+<script src="../demo.js"></script>
 </body>
 </html>
