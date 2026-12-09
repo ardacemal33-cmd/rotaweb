@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://formsubmit.co; frame-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://api.web3forms.com; frame-src 'self'; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Rotaweb — Web Design | Arda Cemal Atalar</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -474,14 +474,16 @@
           
         </div>
       </div>
-      <form id="contactForm" class="reveal" action="https://formsubmit.co/&#105;&#110;&#102;&#111;&#64;&#114;&#111;&#116;&#97;&#119;&#101;&#98;&#115;&#116;&#117;&#100;&#105;&#111;&#46;&#99;&#111;&#109;" method="POST">
-        <input type="hidden" name="_template" value="table">
+      <form id="contactForm" class="reveal" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="c1f8073e-6f61-490f-ab20-be440c1f10a0">
+        <input type="hidden" name="subject" value="Rotaweb | New enquiry (EN)">
+        <input type="hidden" name="from_name" value="Rotaweb">
         <div class="row">
-          <label>Your name<input type="text" name="ad" required placeholder="Full name"></label>
-          <label>Email<input type="email" name="eposta" required placeholder="you@company.com"></label>
+          <label>Your name<input type="text" name="name" required placeholder="Full name"></label>
+          <label>Email<input type="email" name="email" required placeholder="you@company.com"></label>
         </div>
         <label>What kind of website do you need?
-          <select name="tur">
+          <select name="site_type">
             <option>Corporate website</option>
             <option>E-commerce store</option>
             <option>Landing page</option>
@@ -489,9 +491,9 @@
             <option>Other</option>
           </select>
         </label>
-        <label>Your message<textarea name="mesaj" required placeholder="Tell me briefly about your project..."></textarea></label>
+        <label>Your message<textarea name="message" required placeholder="Tell me briefly about your project..."></textarea></label>
         <button type="submit" class="btn btn-primary">Send Message →</button>
-        <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         <p class="form-note">Your details are only used to get back to you. <a href="privacy/">Privacy notice</a></p>
       </form>

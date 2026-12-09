@@ -54,48 +54,42 @@
     });
   });
 
-  /* İletişim formu: JavaScript varsa sayfadan ayrılmadan gönderir; yoksa form,
-     action adresine (FormSubmit) normal şekilde gönderilir. Bal küpü (_honey)
-     alanı FormSubmit sunucusunda da kontrol edilir. */
+  /* İletişim formu (Web3Forms). JavaScript varsa sayfadan ayrılmadan gönderir;
+     yoksa form, action adresine normal şekilde gönderilir. "botcheck" bal küpü
+     alanı Web3Forms sunucusunda kontrol edilir: doluysa mesaj reddedilir. */
   var form = document.getElementById("contactForm");
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
     var btn = form.querySelector("button[type=submit]");
     var st = document.getElementById("formStatus");
     var f = new FormData(form);
-    if (f.get("_honey")) return;
+    if (f.get("botcheck")) return;
     var label = btn.textContent;
     btn.disabled = true; btn.textContent = T.sending; st.className = "form-status"; st.textContent = "";
     var body = {
-      _honey: f.get("_honey") || "",
-      _replyto: f.get("eposta"),
-      _subject: T.subject + f.get("tur"),
-      _template: "table",
-      _captcha: "false"
+      access_key: f.get("access_key"),
+      subject: f.get("subject") + ": " + f.get("site_type"),
+      from_name: f.get("from_name"),
+      botcheck: "",
+      name: f.get("name"),
+      email: f.get("email"),
+      message: f.get("message")
     };
-    body[T.keys[0]] = f.get("ad"); body[T.keys[1]] = f.get("eposta");
-    body[T.keys[2]] = f.get("tur"); body[T.keys[3]] = f.get("mesaj");
-    /* Form servisi bazen çok yavaş yanıt veriyor ama mesajı yine de iletiyor.
-       İstek keepalive ile gönderilir (ziyaretçi sayfadan ayrılsa da tamamlanır);
-       6 saniyede yanıt gelmezse ziyaretçi bekletilmez, teşekkür mesajı gösterilir. */
-    var settled = false;
-    function finish(ok) {
-      if (settled) return; settled = true; clearTimeout(timer);
-      if (ok) { form.reset(); st.className = "form-status ok"; st.textContent = T.ok; }
-      else { st.className = "form-status err"; st.textContent = T.err; }
-      btn.disabled = false; btn.textContent = label;
-    }
-    var timer = setTimeout(function () { finish(true); }, 6000);
-    fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+    body[T.keys[2]] = f.get("site_type");
+    var ctrl = "AbortController" in window ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    fetch(form.action, {
       method: "POST",
-      keepalive: true,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(body)
+      body: JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
-        if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.status);
-        finish(true);
+        if (!res.ok || data.success !== true) throw new Error(data.message || res.status);
+        form.reset(); st.className = "form-status ok"; st.textContent = T.ok;
       });
-    }).catch(function () { finish(false); });
+    }).catch(function () {
+      st.className = "form-status err"; st.textContent = T.err;
+    }).then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = label; });
   });
 })();

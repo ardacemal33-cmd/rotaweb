@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://formsubmit.co; frame-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://api.web3forms.com; frame-src 'self'; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Rotaweb — Web Tasarım | Arda Cemal Atalar</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -474,14 +474,16 @@
           
         </div>
       </div>
-      <form id="contactForm" class="reveal" action="https://formsubmit.co/&#105;&#110;&#102;&#111;&#64;&#114;&#111;&#116;&#97;&#119;&#101;&#98;&#115;&#116;&#117;&#100;&#105;&#111;&#46;&#99;&#111;&#109;" method="POST">
-        <input type="hidden" name="_template" value="table">
+      <form id="contactForm" class="reveal" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="c1f8073e-6f61-490f-ab20-be440c1f10a0">
+        <input type="hidden" name="subject" value="Rotaweb | Yeni teklif talebi">
+        <input type="hidden" name="from_name" value="Rotaweb">
         <div class="row">
-          <label>Adınız<input type="text" name="ad" required placeholder="Adınız Soyadınız"></label>
-          <label>E-posta<input type="email" name="eposta" required placeholder="ornek@firma.com"></label>
+          <label>Adınız<input type="text" name="name" required placeholder="Adınız Soyadınız"></label>
+          <label>E-posta<input type="email" name="email" required placeholder="ornek@firma.com"></label>
         </div>
         <label>Ne tür bir site istiyorsunuz?
-          <select name="tur">
+          <select name="site_type">
             <option>Kurumsal web sitesi</option>
             <option>E-ticaret sitesi</option>
             <option>Landing page</option>
@@ -489,9 +491,9 @@
             <option>Diğer</option>
           </select>
         </label>
-        <label>Mesajınız<textarea name="mesaj" required placeholder="Projenizden kısaca bahsedin..."></textarea></label>
+        <label>Mesajınız<textarea name="message" required placeholder="Projenizden kısaca bahsedin..."></textarea></label>
         <button type="submit" class="btn btn-primary">Mesajı Gönder →</button>
-        <div class="hp" aria-hidden="true"><label>Bu alanı boş bırakın<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="hp" aria-hidden="true"><label>Bu alanı boş bırakın<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         <p class="form-note">Bilgileriniz yalnızca size dönüş yapmak için kullanılır. <a href="gizlilik/">KVKK Aydınlatma Metni</a></p>
       </form>
