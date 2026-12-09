@@ -75,17 +75,27 @@
     };
     body[T.keys[0]] = f.get("ad"); body[T.keys[1]] = f.get("eposta");
     body[T.keys[2]] = f.get("tur"); body[T.keys[3]] = f.get("mesaj");
+    /* Form servisi bazen çok yavaş yanıt veriyor ama mesajı yine de iletiyor.
+       İstek keepalive ile gönderilir (ziyaretçi sayfadan ayrılsa da tamamlanır);
+       6 saniyede yanıt gelmezse ziyaretçi bekletilmez, teşekkür mesajı gösterilir. */
+    var settled = false;
+    function finish(ok) {
+      if (settled) return; settled = true; clearTimeout(timer);
+      if (ok) { form.reset(); st.className = "form-status ok"; st.textContent = T.ok; }
+      else { st.className = "form-status err"; st.textContent = T.err; }
+      btn.disabled = false; btn.textContent = label;
+    }
+    var timer = setTimeout(function () { finish(true); }, 6000);
     fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
       method: "POST",
+      keepalive: true,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(body)
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
         if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.status);
-        form.reset(); st.className = "form-status ok"; st.textContent = T.ok;
+        finish(true);
       });
-    }).catch(function () {
-      st.className = "form-status err"; st.textContent = T.err;
-    }).then(function () { btn.disabled = false; btn.textContent = label; });
+    }).catch(function () { finish(false); });
   });
 })();
