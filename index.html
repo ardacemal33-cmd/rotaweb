@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rotaweb — Web Tasarım | Arda Cemal Atalar</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="tr" href="https://ardacemal33-cmd.github.io/rotaweb/">
+<link rel="alternate" hreflang="en" href="https://ardacemal33-cmd.github.io/rotaweb/en/">
 <meta name="description" content="Rotaweb — Arda Cemal Atalar: kurumsal site, e-ticaret ve landing page tasarımı. Mobil uyumlu, hızlı ve markanıza özel web siteleri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +53,9 @@
   .nav-links a { color: var(--muted); transition: color .15s; }
   .nav-links a:hover { color: var(--ink); }
   .nav .btn { padding: 10px 20px; font-size: 14px; }
+  .nav-end { display: flex; align-items: center; gap: 14px; }
+  .lang { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; transition: color .15s, border-color .15s; }
+  .lang:hover { color: var(--ink); border-color: var(--ink); }
   .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
   .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); margin: 5px 0; transition: .2s; }
 
@@ -194,7 +199,7 @@
   }
   @media (max-width: 720px) {
     section { padding: 72px 0; }
-    .nav-links, .nav > .btn { display: none; }
+    .nav-links, .nav-end .btn { display: none; }
     .menu-toggle { display: block; }
     .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--bg); padding: 20px 24px 28px; gap: 18px; border-bottom: 1px solid var(--line); }
     .cards, .projects, .steps, .checks, .row { grid-template-columns: 1fr; }
@@ -216,8 +221,8 @@
       <li><a href="#hakkimda">Hakkımda</a></li>
       <li><a href="#iletisim">İletişim</a></li>
     </ul>
-    <a href="#iletisim" class="btn btn-primary">Teklif Al</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
+    <div class="nav-end"><a class="lang" href="en/" hreflang="en" lang="en" title="English">EN</a><a href="#iletisim" class="btn btn-primary">Teklif Al</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç"><span></span><span></span><span></span></button></div>
   </nav>
 </header>
 

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotaweb — Web Design | Arda Cemal Atalar</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="tr" href="https://ardacemal33-cmd.github.io/rotaweb/">
+<link rel="alternate" hreflang="en" href="https://ardacemal33-cmd.github.io/rotaweb/en/">
+<meta name="description" content="Rotaweb — Arda Cemal Atalar: corporate websites, e-commerce and landing page design. Fast, mobile-friendly websites tailored to your brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --ink: #14141a;
+    --muted: #5d5d6b;
+    --line: #e4e2da;
+    --accent: #3b2fd6;
+    --accent-soft: #ecebff;
+    --lime: #c9f24d;
+    --radius: 18px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .logo { font-family: "Space Grotesk", sans-serif; line-height: 1.15; letter-spacing: -0.02em; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  section { padding: 96px 0; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .section-title { font-size: clamp(30px, 4vw, 44px); max-width: 640px; margin-bottom: 18px; }
+  .section-lead { color: var(--muted); max-width: 560px; font-size: 17px; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 15px; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; cursor: pointer; border: none; font-family: inherit; }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20,20,26,.18); }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: #fff; }
+
+  /* Nav */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(247,246,242,.85); backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  header.scrolled { border-color: var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 36px; height: 36px; flex: none; } .logo b { color: var(--accent); font-weight: 700; }
+  .nav-links { display: flex; gap: 32px; list-style: none; font-size: 15px; font-weight: 500; }
+  .nav-links a { color: var(--muted); transition: color .15s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav .btn { padding: 10px 20px; font-size: 14px; }
+  .nav-end { display: flex; align-items: center; gap: 14px; }
+  .lang { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; transition: color .15s, border-color .15s; }
+  .lang:hover { color: var(--ink); border-color: var(--ink); }
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); margin: 5px 0; transition: .2s; }
+
+  /* Hero */
+  .hero { padding: 88px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; margin-bottom: 26px; }
+  .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
+  .hero h1 { font-size: clamp(40px, 6vw, 68px); margin-bottom: 22px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--lime) 62%); }
+  .hero p { font-size: 18px; color: var(--muted); max-width: 520px; margin-bottom: 34px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-visual { position: relative; aspect-ratio: 4/5; }
+  .mock { position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 24px 60px rgba(20,20,26,.10); overflow: hidden; }
+  .mock-bar { height: 28px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+  .mock-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .mock-desktop { inset: 0 0 18% 0; }
+  .mock-desktop .mock-body { padding: 22px; display: grid; gap: 12px; }
+  .sk { background: #efeee8; border-radius: 8px; }
+  .sk.title { height: 22px; width: 70%; background: var(--ink); opacity: .9; }
+  .sk.line { height: 10px; }
+  .sk.hero-img { height: 150px; background: linear-gradient(135deg, var(--accent), #8b7bff); }
+  .sk-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .sk-row .sk { height: 64px; }
+  .mock-phone { width: 42%; aspect-ratio: 9/18; right: -6%; bottom: 0; border-radius: 26px; padding: 14px 10px; display: grid; gap: 8px; align-content: start; }
+  .mock-phone .sk.hero-img { height: 90px; background: linear-gradient(135deg, var(--lime), #8fd61f); }
+  .mock-phone .sk.title { height: 14px; }
+  .float-chip { position: absolute; left: -8%; bottom: 30%; background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 14px; font-size: 13px; font-weight: 600; box-shadow: 0 16px 40px rgba(20,20,26,.25); }
+  .float-chip small { display: block; font-weight: 400; color: #b9b9c6; font-size: 12px; }
+
+  /* Strip */
+  .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; overflow: hidden; }
+  .strip-track { display: flex; gap: 48px; white-space: nowrap; animation: scroll 28s linear infinite; font-family: "Space Grotesk", sans-serif; font-size: 20px; font-weight: 500; color: var(--muted); }
+  .strip-track span::before { content: "✦"; margin-right: 48px; color: var(--accent); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* Services */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 52px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(20,20,26,.08); border-color: transparent; }
+  .icon { width: 48px; height: 48px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 22px; }
+  .icon svg { width: 24px; height: 24px; }
+  .card h3 { font-size: 21px; margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .card.featured { background: var(--ink); color: #fff; }
+  .card.featured p { color: #b9b9c6; }
+  .card.featured .icon { background: var(--lime); color: var(--ink); }
+
+  /* Work */
+  .work { background: var(--surface); }
+  .work-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 52px; }
+  .project-thumb { aspect-ratio: 16/11; border-radius: var(--radius); overflow: hidden; position: relative; display: grid; place-items: center; transition: transform .3s; }
+  .project:hover .project-thumb { transform: scale(.985); }
+  .project-thumb .screen { width: 72%; height: 70%; background: rgba(255,255,255,.92); border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.18); padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .t1 { background: linear-gradient(135deg, #3b2fd6, #8b7bff); }
+  .t2 { background: linear-gradient(135deg, #c9f24d, #7dd3a8); }
+  .t3 { background: linear-gradient(135deg, #ff8a5b, #ffc861); }
+  .t4 { background: linear-gradient(135deg, #14141a, #3d3d52); }
+  .project-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+  .project-meta h3 { font-size: 20px; }
+  .project-meta p { color: var(--muted); font-size: 14px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); white-space: nowrap; }
+
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 40px; }
+  .filters button { font: 500 14px "Inter", sans-serif; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; transition: .15s; }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .demos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; margin-top: 32px; }
+  .demo.hide { display: none; }
+  .demo-thumb { aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; position: relative; background: var(--bg); border: 1px solid var(--line); transition: transform .3s, box-shadow .3s; }
+  .demo-thumb iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .demo-open { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20,20,26,.55); color: #fff; font-weight: 600; opacity: 0; transition: opacity .25s; }
+  .demo:hover .demo-thumb { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(20,20,26,.14); }
+  .demo:hover .demo-open { opacity: 1; }
+  @media (max-width: 960px) { .demos { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 720px) { .demos { grid-template-columns: 1fr; } }
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 52px; counter-reset: step; }
+  .step { padding: 28px 24px; border-top: 2px solid var(--ink); }
+  .step::before { counter-increment: step; content: "0" counter(step); font-family: "Space Grotesk", sans-serif; font-size: 14px; font-weight: 700; color: var(--accent); display: block; margin-bottom: 18px; }
+  .step h3 { font-size: 19px; margin-bottom: 8px; }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  /* Offer */
+  .offer-box { background: var(--accent); color: #fff; border-radius: 28px; padding: 64px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
+  .offer-box::after { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: var(--lime); opacity: .9; right: -110px; top: -140px; }
+  .offer-box > * { position: relative; z-index: 1; }
+  .offer-box .eyebrow { color: var(--lime); }
+  .offer-box h2 { font-size: clamp(30px, 4vw, 46px); margin-bottom: 16px; }
+  .offer-box p { color: #d8d5ff; font-size: 17px; max-width: 520px; }
+  .offer-box .btn-primary { background: #fff; color: var(--ink); }
+  .offer-cta { justify-self: end; text-align: right; }
+  .offer-cta small { display: block; margin-top: 12px; color: #d8d5ff; font-size: 13px; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center; }
+  .avatar { aspect-ratio: 1; border-radius: 28px; background: linear-gradient(160deg, var(--accent-soft), #fff); border: 1px solid var(--line); display: grid; place-items: center; font-family: "Space Grotesk", sans-serif; font-size: 96px; font-weight: 700; color: var(--accent); position: relative; }
+  .avatar span { position: absolute; bottom: 20px; left: 20px; right: 20px; font-family: "Inter", sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); background: rgba(255,255,255,.85); padding: 10px 14px; border-radius: 12px; text-align: center; }
+  .about-text p { color: var(--muted); font-size: 17px; margin-bottom: 16px; }
+  .checks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-top: 26px; }
+  .checks li { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: 15px; }
+  .checks li::before { content: "✓"; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+
+  /* Contact */
+  .contact { background: var(--ink); color: #fff; }
+  .contact .section-lead { color: #b9b9c6; }
+  .contact .eyebrow { color: var(--lime); }
+  .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; }
+  .contact-info { margin-top: 36px; display: grid; gap: 16px; }
+  .contact-info a { display: flex; align-items: center; gap: 14px; color: #fff; font-weight: 500; }
+  .contact-info a span { width: 44px; height: 44px; border-radius: 12px; background: #24242e; display: grid; place-items: center; }
+  .contact-info svg { width: 20px; height: 20px; }
+  form { background: #1d1d25; border: 1px solid #2c2c38; border-radius: 22px; padding: 32px; display: grid; gap: 16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { display: grid; gap: 8px; font-size: 14px; font-weight: 500; color: #d4d4de; }
+  input, select, textarea { font: inherit; font-size: 15px; color: #fff; background: #14141a; border: 1px solid #33333f; border-radius: 12px; padding: 13px 14px; outline: none; transition: border-color .15s; }
+  input:focus, select:focus, textarea:focus { border-color: var(--lime); }
+  textarea { resize: vertical; min-height: 120px; }
+  form .btn-primary { background: var(--lime); color: var(--ink); justify-content: center; }
+  .form-note { font-size: 13px; color: #8d8d9c; text-align: center; }
+
+  footer { background: var(--ink); color: #8d8d9c; border-top: 1px solid #24242e; padding: 28px 0; font-size: 14px; }
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .foot a:hover { color: #fff; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .strip-track { animation: none; } html { scroll-behavior: auto; } }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero-grid, .about-grid, .contact-grid, .offer-box { grid-template-columns: 1fr; }
+    .hero-visual { max-width: 440px; width: 100%; margin: 0 auto; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .offer-cta { justify-self: start; text-align: left; }
+    .offer-box { padding: 44px 32px; }
+  }
+  @media (max-width: 720px) {
+    section { padding: 72px 0; }
+    .nav-links, .nav-end .btn { display: none; }
+    .menu-toggle { display: block; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--bg); padding: 20px 24px 28px; gap: 18px; border-bottom: 1px solid var(--line); }
+    .cards, .projects, .steps, .checks, .row { grid-template-columns: 1fr; }
+    .float-chip { left: 0; }
+    .mock-phone { right: 0; }
+    form { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav class="wrap nav">
+    <a href="#top" class="logo" aria-label="Rotaweb home"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#14141a"/><path d="M21 45 C21 30 43 33 43 18" fill="none" stroke="#c9f24d" stroke-width="7" stroke-linecap="round"/><circle cx="43" cy="18" r="5" fill="#fff"/></svg><span>rota<b>web</b></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hizmetler">Services</a></li>
+      <li><a href="#calismalar">Work</a></li>
+      <li><a href="#surec">Process</a></li>
+      <li><a href="#hakkimda">About</a></li>
+      <li><a href="#iletisim">Contact</a></li>
+    </ul>
+    <div class="nav-end"><a class="lang" href="../" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="#iletisim" class="btn btn-primary">Get a Quote</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button></div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <div class="badge"><span class="dot"></span>Available for new projects</div>
+        <h1>I design websites that <em>bring customers</em> to your business.</h1>
+        <p>Hi, I'm Arda, founder of Rotaweb. I design and build fast, mobile-friendly websites tailored to your brand.</p>
+        <div class="hero-actions">
+          <a href="#iletisim" class="btn btn-primary">Let's Talk About Your Project →</a>
+          <a href="#calismalar" class="btn btn-ghost">See My Work</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="mock mock-desktop">
+          <div class="mock-bar"><i></i><i></i><i></i></div>
+          <div class="mock-body">
+            <div class="sk title"></div>
+            <div class="sk line" style="width:90%"></div>
+            <div class="sk line" style="width:60%"></div>
+            <div class="sk hero-img"></div>
+            <div class="sk-row"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+          </div>
+        </div>
+        <div class="mock mock-phone">
+          <div class="sk title"></div>
+          <div class="sk line"></div>
+          <div class="sk hero-img"></div>
+          <div class="sk line" style="width:80%"></div>
+          <div class="sk line" style="width:55%"></div>
+        </div>
+        <div class="float-chip">Fits every budget<small>Tailored pricing</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span>Corporate Websites</span><span>E-Commerce</span><span>Landing Pages</span><span>Redesigns</span><span>Responsive Design</span><span>Figma</span><span>WordPress</span><span>Webflow</span>
+      <span>Corporate Websites</span><span>E-Commerce</span><span>Landing Pages</span><span>Redesigns</span><span>Responsive Design</span><span>Figma</span><span>WordPress</span><span>Webflow</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="hizmetler">
+    <div class="wrap">
+      <span class="eyebrow">Services</span>
+      <h2 class="section-title reveal">Everything you need, from one designer.</h2>
+      <p class="section-lead reveal">From the first idea to launch day, I take care of every step of your website.</p>
+      <div class="cards">
+        <article class="card featured reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
+          <h3>Corporate Website</h3>
+          <p>Professional, trustworthy websites that present your company at its best and are easy to manage.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div>
+          <h3>E-Commerce Store</h3>
+          <p>Shopify and WooCommerce stores that showcase your products and make buying effortless.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h3>Landing Page</h3>
+          <p>Focused, high-converting pages for your campaigns and ads.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+          <h3>Website Redesign</h3>
+          <p>I turn outdated or slow websites into modern, fast and easy-to-use ones.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h3>Mobile-Friendly Design</h3>
+          <p>Designs that look flawless on phones, tablets and desktops alike.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+          <h3>SEO &amp; Speed</h3>
+          <p>A clean, fast-loading foundation that is easy to find on Google.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="calismalar" class="work">
+    <div class="wrap">
+      <div class="work-head">
+        <div>
+          <span class="eyebrow">Sample websites</span>
+          <h2 class="section-title reveal">18 sample websites across 9 industries</h2>
+          <p class="section-lead reveal">Demo websites in a different style for each industry, built for Turkish businesses (content in Turkish). Click any card to browse it live.</p>
+        </div>
+        <a href="#iletisim" class="btn btn-ghost">Make yours the next one</a>
+      </div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">All</button><button data-f="emlak">Real Estate</button><button data-f="hukuk">Law</button><button data-f="yeme">Restaurant / Café</button><button data-f="dis">Dental</button><button data-f="saglik">Health</button><button data-f="yapi">Architecture / Construction</button><button data-f="guzellik">Beauty</button><button data-f="spor">Fitness</button><button data-f="dovme">Tattoo</button>
+      </div>
+      <div class="demos">
+        <a class="demo reveal" data-s="emlak" href="../ornekler/emlak-kuzey/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/emlak-kuzey/" loading="lazy" tabindex="-1" aria-hidden="true" title="Kuzey Emlak preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Kuzey Emlak</h3><p>Real Estate · Listings and search</p></div><span class="tag">Light theme</span></div>
+        </a>
+        <a class="demo reveal" data-s="emlak" href="../ornekler/emlak-vadi/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/emlak-vadi/" loading="lazy" tabindex="-1" aria-hidden="true" title="Vadi Gayrimenkul preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Vadi Gayrimenkul</h3><p>Real Estate · Luxury property collection</p></div><span class="tag">Dark theme</span></div>
+        </a>
+        <a class="demo reveal" data-s="hukuk" href="../ornekler/avukat-demirkaya/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/avukat-demirkaya/" loading="lazy" tabindex="-1" aria-hidden="true" title="Demir & Kaya Hukuk preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Demir &amp; Kaya Hukuk</h3><p>Law · Law firm website</p></div><span class="tag">Classic</span></div>
+        </a>
+        <a class="demo reveal" data-s="hukuk" href="../ornekler/avukat-yildiz/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/avukat-yildiz/" loading="lazy" tabindex="-1" aria-hidden="true" title="Av. Elif Yıldız preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Av. Elif Yıldız</h3><p>Law · Independent lawyer</p></div><span class="tag">Dark theme</span></div>
+        </a>
+        <a class="demo reveal" data-s="yeme" href="../ornekler/kafe-mola/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/kafe-mola/" loading="lazy" tabindex="-1" aria-hidden="true" title="Mola Kafe preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Mola Kafe</h3><p>Café · Menu and reservations</p></div><span class="tag">Warm tones</span></div>
+        </a>
+        <a class="demo reveal" data-s="yeme" href="../ornekler/restoran-ates/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/restoran-ates/" loading="lazy" tabindex="-1" aria-hidden="true" title="Ateş Ocakbaşı preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Ateş Ocakbaşı</h3><p>Restaurant · Grill house and reservations</p></div><span class="tag">Dark theme</span></div>
+        </a>
+        <a class="demo reveal" data-s="dis" href="../ornekler/klinik-dentaplus/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/klinik-dentaplus/" loading="lazy" tabindex="-1" aria-hidden="true" title="Dentaplus preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Dentaplus</h3><p>Dental · General dentistry, booking</p></div><span class="tag">Light theme</span></div>
+        </a>
+        <a class="demo reveal" data-s="dis" href="../ornekler/dis-gulus/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/dis-gulus/" loading="lazy" tabindex="-1" aria-hidden="true" title="Gülüş Estetik Diş preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Gülüş Estetik Diş</h3><p>Dental · Cosmetic dentistry, smile design</p></div><span class="tag">Modern</span></div>
+        </a>
+        <a class="demo reveal" data-s="saglik" href="../ornekler/klinik-sifa/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/klinik-sifa/" loading="lazy" tabindex="-1" aria-hidden="true" title="Şifa Tıp Merkezi preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Şifa Tıp Merkezi</h3><p>Health · Medical center, departments</p></div><span class="tag">Corporate</span></div>
+        </a>
+        <a class="demo reveal" data-s="saglik" href="../ornekler/diyetisyen-ece/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/diyetisyen-ece/" loading="lazy" tabindex="-1" aria-hidden="true" title="Dyt. Ece Sağlam preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Dyt. Ece Sağlam</h3><p>Health · Dietitian, BMI calculator</p></div><span class="tag">Natural tones</span></div>
+        </a>
+        <a class="demo reveal" data-s="yapi" href="../ornekler/mimarlik-form/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/mimarlik-form/" loading="lazy" tabindex="-1" aria-hidden="true" title="Form Mimarlık preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Form Mimarlık</h3><p>Architecture · Studio portfolio</p></div><span class="tag">Minimal</span></div>
+        </a>
+        <a class="demo reveal" data-s="yapi" href="../ornekler/insaat-yapitas/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/insaat-yapitas/" loading="lazy" tabindex="-1" aria-hidden="true" title="Yapıtaş İnşaat preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Yapıtaş İnşaat</h3><p>Construction · Contractor, projects</p></div><span class="tag">Industrial</span></div>
+        </a>
+        <a class="demo reveal" data-s="guzellik" href="../ornekler/guzellik-lavin/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/guzellik-lavin/" loading="lazy" tabindex="-1" aria-hidden="true" title="Lavin Güzellik preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Lavin Güzellik</h3><p>Beauty · Beauty salon, packages</p></div><span class="tag">Elegant</span></div>
+        </a>
+        <a class="demo reveal" data-s="guzellik" href="../ornekler/berber-usta/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/berber-usta/" loading="lazy" tabindex="-1" aria-hidden="true" title="Usta Barber Club preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Usta Barber Club</h3><p>Beauty · Barbershop</p></div><span class="tag">Dark theme</span></div>
+        </a>
+        <a class="demo reveal" data-s="spor" href="../ornekler/spor-guc/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/spor-guc/" loading="lazy" tabindex="-1" aria-hidden="true" title="Güç Fitness preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Güç Fitness</h3><p>Fitness · Gym, memberships</p></div><span class="tag">Dark theme</span></div>
+        </a>
+        <a class="demo reveal" data-s="spor" href="../ornekler/yoga-denge/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/yoga-denge/" loading="lazy" tabindex="-1" aria-hidden="true" title="Denge Yoga & Pilates preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Denge Yoga &amp; Pilates</h3><p>Wellness · Studio, class schedule</p></div><span class="tag">Natural tones</span></div>
+        </a>
+        <a class="demo reveal" data-s="dovme" href="../ornekler/dovme-murekkep/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/dovme-murekkep/" loading="lazy" tabindex="-1" aria-hidden="true" title="Mürekkep Atölye preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>Mürekkep Atölye</h3><p>Tattoo · Brutalist studio site</p></div><span class="tag">Dark theme</span></div>
+        </a>
+        <a class="demo reveal" data-s="dovme" href="../ornekler/dovme-iz/" target="_blank" rel="noopener">
+          <div class="demo-thumb"><iframe src="../ornekler/dovme-iz/" loading="lazy" tabindex="-1" aria-hidden="true" title="İz Tattoo Studio preview"></iframe><span class="demo-open">Open site ↗</span></div>
+          <div class="project-meta"><div><h3>İz Tattoo Studio</h3><p>Tattoo · Minimal, editorial</p></div><span class="tag">Light theme</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="surec">
+    <div class="wrap">
+      <span class="eyebrow">How I work</span>
+      <h2 class="section-title reveal">A clear, transparent process that keeps you involved at every step.</h2>
+      <div class="steps">
+        <div class="step reveal"><h3>Discovery</h3><p>We talk about your brand, your audience and what you need your website to do.</p></div>
+        <div class="step reveal"><h3>Design</h3><p>I create the design in Figma and refine it together with your feedback.</p></div>
+        <div class="step reveal"><h3>Development</h3><p>I build the approved design to be mobile-friendly, fast and SEO-ready.</p></div>
+        <div class="step reveal"><h3>Launch &amp; Support</h3><p>I launch your site, show you how to manage it and stay available afterwards.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="offer-box reveal">
+        <div>
+          <span class="eyebrow">Flexible pricing</span>
+          <h2>Professional websites for every budget.</h2>
+          <p>Whether you are a brand-new business or a growing brand, I listen to your needs and budget and offer the solution that fits you best. From a one-page site to a full e-commerce store, without compromising on quality.</p>
+        </div>
+        <div class="offer-cta">
+          <a href="#iletisim" class="btn btn-primary">Get a Price Quote →</a>
+          <small>Quotes and the first consultation are free.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="hakkimda" style="padding-top:24px">
+    <div class="wrap about-grid">
+      <div class="avatar reveal"><svg viewBox="0 0 64 64" width="45%" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#14141a"/><path d="M21 45 C21 30 43 33 43 18" fill="none" stroke="#c9f24d" stroke-width="7" stroke-linecap="round"/><circle cx="43" cy="18" r="5" fill="#fff"/></svg><span>Rotaweb · Arda Cemal Atalar</span></div>
+      <div class="about-text reveal">
+        <span class="eyebrow">About</span>
+        <h2 class="section-title">Hi, I'm Arda Cemal Atalar.</h2>
+        <p>I'm a web designer. I help businesses build a strong, trustworthy online presence that delivers results.</p>
+        <p>Every project starts with understanding my client's goals. My background in International Relations helps me communicate easily with clients from different cultures, and I work on projects in both English and Turkish.</p>
+        <ul class="checks">
+          <li>Design tailored to your brand</li>
+          <li>Flawless on every screen</li>
+          <li>Fast and SEO-friendly</li>
+          <li>Clear communication, on-time delivery</li>
+        </ul>
+        <div class="tools">
+          <span class="tag">Figma</span><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">WordPress</span><span class="tag">Webflow</span><span class="tag">Shopify</span><span class="tag">Photoshop</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="iletisim" class="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Contact</span>
+        <h2 class="section-title">Let's talk about your project.</h2>
+        <p class="section-lead">Fill in the form or message me directly. I usually reply the same day.</p>
+        <div class="contact-info">
+          <a href="mailto:ardacemal33@gmail.com"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>ardacemal33@gmail.com</a>
+          <a href="https://wa.me/905522900133" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span>WhatsApp: +90 552 290 01 33</a>
+          
+        </div>
+      </div>
+      <form id="contactForm" class="reveal">
+        <div class="row">
+          <label>Your name<input type="text" name="ad" required placeholder="Full name"></label>
+          <label>Email<input type="email" name="eposta" required placeholder="you@company.com"></label>
+        </div>
+        <label>What kind of website do you need?
+          <select name="tur">
+            <option>Corporate website</option>
+            <option>E-commerce store</option>
+            <option>Landing page</option>
+            <option>Redesign my current site</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Your message<textarea name="mesaj" required placeholder="Tell me briefly about your project..."></textarea></label>
+        <button type="submit" class="btn btn-primary">Send Message →</button>
+        <p class="form-note">Your details are only used to get back to you.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> Rotaweb · Arda Cemal Atalar. All rights reserved.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  // Contact email (the form opens a draft email to this address)
+  const CONTACT_EMAIL = "ardacemal33@gmail.com";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const header = document.querySelector("header");
+  addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 10));
+
+  const toggle = document.getElementById("menuToggle");
+  const links = document.getElementById("navLinks");
+  toggle.addEventListener("click", () => links.classList.toggle("open"));
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  const fitThumbs = () => document.querySelectorAll(".demo-thumb").forEach(th => { const fr = th.querySelector("iframe"); fr.style.transform = "scale(" + (th.clientWidth / 1280) + ")"; });
+  addEventListener("resize", fitThumbs); fitThumbs();
+  document.querySelectorAll("#filters button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll(".demo").forEach(d => d.classList.toggle("hide", b.dataset.f !== "all" && d.dataset.s !== b.dataset.f));
+    fitThumbs();
+  }));
+
+  document.getElementById("contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const subject = `Rotaweb | Website enquiry: ${f.get("tur")}`;
+    const body = `Name: ${f.get("ad")}\nEmail: ${f.get("eposta")}\nWebsite type: ${f.get("tur")}\n\n${f.get("mesaj")}`;
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+</body>
+</html>
