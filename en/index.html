@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://rotaweb-mail.ardacemal33.workers.dev; frame-src 'self'; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com https://api.web3forms.com https://rotaweb-mail.ardacemal33.workers.dev; frame-src 'self' https://challenges.cloudflare.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Rotaweb — Web Design | Arda Cemal Atalar</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -539,6 +539,7 @@
           </select>
         </label>
         <label>Your message<textarea name="message" required placeholder="Tell me briefly about your project..."></textarea></label>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGq7GEDDZGJbuy0X" data-theme="light" data-size="flexible"></div>
         <button type="submit" class="btn btn-primary">Send Message →</button>
         <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
@@ -556,5 +557,6 @@
 </footer>
 
 <script src="../assets/js/main.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
