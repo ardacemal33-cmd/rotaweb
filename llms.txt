@@ -1,0 +1,59 @@
+# Rotaweb
+
+> Rotaweb, Arda Cemal Atalar tarafından kurulan bir web tasarım stüdyosudur. İşletmeler için mobil uyumlu, hızlı ve SEO dostu web siteleri tasarlar: kurumsal web sitesi, e-ticaret sitesi, landing page, site yenileme ve SEO. Kütahya merkezlidir; Kütahya'daki yerel işletmelere yüz yüze, Türkiye genelinde ve yurt dışında çevrim içi olarak Türkçe ve İngilizce hizmet verir.
+
+Rotaweb (rotawebstudio.com) is a web design studio founded by Arda Cemal Atalar, based in Kütahya, Türkiye. It builds fast, mobile-friendly, SEO-ready websites for small and medium businesses in Turkish and English.
+
+## Hizmetler / Services
+
+- Kurumsal web sitesi (corporate website)
+- E-ticaret sitesi (e-commerce)
+- Landing page / tanıtım sayfası
+- Site yenileme (redesign)
+- Mobil uyumlu (responsive) tasarım
+- SEO, site hızı ve Google İşletme Profili bağlantısı
+- Türkçe + İngilizce çok dilli siteler
+
+Alan adı, SSL, yayına alma ve iletişim formu kurulumu teslimata dahildir. Fiyatlar projeye göre belirlenir; teklif ve ilk görüşme ücretsizdir.
+
+## Hizmet bölgesi / Service area
+
+- Kütahya (yerel, yüz yüze görüşme mümkün)
+- Türkiye geneli ve yurt dışı (çevrim içi)
+
+## Sayfalar / Pages
+
+- [Ana sayfa (TR)](https://rotawebstudio.com/): Hizmetler, örnek çalışmalar, süreç, hakkımda ve iletişim formu
+- [Home (EN)](https://rotawebstudio.com/en/): English version of the home page
+- [Kütahya Web Tasarım](https://rotawebstudio.com/kutahya-web-tasarim/): Kütahya'daki işletmeler için web tasarım hizmeti, süreç ve sık sorulan sorular
+- [KVKK ve Gizlilik](https://rotawebstudio.com/gizlilik/): Kişisel verilerin korunması aydınlatma metni
+
+## Örnek tasarımlar / Demo sites
+
+Aşağıdakiler gerçek işletmeler değil, Rotaweb'in sektörlere göre hazırladığı örnek (demo) tasarımlardır.
+
+- [Dentaplus — diş kliniği](https://rotawebstudio.com/ornekler/klinik-dentaplus/)
+- [Gülüş Estetik Diş](https://rotawebstudio.com/ornekler/dis-gulus/)
+- [Av. Elif Yıldız — avukat](https://rotawebstudio.com/ornekler/avukat-yildiz/)
+- [Demir & Kaya Hukuk — hukuk bürosu](https://rotawebstudio.com/ornekler/avukat-demirkaya/)
+- [Dyt. Ece Sağlam — diyetisyen](https://rotawebstudio.com/ornekler/diyetisyen-ece/)
+- [Kuzey Emlak](https://rotawebstudio.com/ornekler/emlak-kuzey/)
+- [Vadi Gayrimenkul](https://rotawebstudio.com/ornekler/emlak-vadi/)
+- [Mola Kafe](https://rotawebstudio.com/ornekler/kafe-mola/)
+- [Ateş Ocakbaşı — restoran](https://rotawebstudio.com/ornekler/restoran-ates/)
+- [Lavin Güzellik — güzellik salonu](https://rotawebstudio.com/ornekler/guzellik-lavin/)
+- [Usta Barber Club — erkek kuaförü](https://rotawebstudio.com/ornekler/berber-usta/)
+- [Şifa Tıp Merkezi](https://rotawebstudio.com/ornekler/klinik-sifa/)
+- [Form Mimarlık](https://rotawebstudio.com/ornekler/mimarlik-form/)
+- [Yapıtaş İnşaat](https://rotawebstudio.com/ornekler/insaat-yapitas/)
+- [Güç Fitness — spor salonu](https://rotawebstudio.com/ornekler/spor-guc/)
+- [Denge Yoga & Pilates](https://rotawebstudio.com/ornekler/yoga-denge/)
+- [Mürekkep Atölye — dövme stüdyosu](https://rotawebstudio.com/ornekler/dovme-murekkep/)
+- [İz Tattoo Studio](https://rotawebstudio.com/ornekler/dovme-iz/)
+
+## İletişim / Contact
+
+- Web: https://rotawebstudio.com/
+- E-posta: info@rotawebstudio.com
+- WhatsApp / Telefon: +90 552 290 01 33
+- LinkedIn: https://www.linkedin.com/in/arda-atalar-7255b2377/

@@ -1,26 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://rotawebstudio.com/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority><xhtml:link rel="alternate" hreflang="tr" href="https://rotawebstudio.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://rotawebstudio.com/en/"/></url>
-  <url><loc>https://rotawebstudio.com/en/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority><xhtml:link rel="alternate" hreflang="tr" href="https://rotawebstudio.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://rotawebstudio.com/en/"/></url>
+  <url><loc>https://rotawebstudio.com/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority><xhtml:link rel="alternate" hreflang="tr" href="https://rotawebstudio.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://rotawebstudio.com/en/"/></url>
+  <url><loc>https://rotawebstudio.com/en/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority><xhtml:link rel="alternate" hreflang="tr" href="https://rotawebstudio.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://rotawebstudio.com/en/"/></url>
   <url><loc>https://rotawebstudio.com/kutahya-web-tasarim/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/avukat-demirkaya/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/avukat-yildiz/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/berber-usta/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/dis-gulus/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/diyetisyen-ece/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/dovme-iz/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/dovme-murekkep/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/emlak-kuzey/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/emlak-vadi/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/guzellik-lavin/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/insaat-yapitas/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/kafe-mola/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/klinik-dentaplus/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/klinik-sifa/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/mimarlik-form/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/restoran-ates/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/spor-guc/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://rotawebstudio.com/ornekler/yoga-denge/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
   <url><loc>https://rotawebstudio.com/gizlilik/</loc><lastmod>2026-12-09</lastmod><priority>0.3</priority><xhtml:link rel="alternate" hreflang="tr" href="https://rotawebstudio.com/gizlilik/"/><xhtml:link rel="alternate" hreflang="en" href="https://rotawebstudio.com/en/privacy/"/></url>
   <url><loc>https://rotawebstudio.com/en/privacy/</loc><lastmod>2026-12-09</lastmod><priority>0.3</priority><xhtml:link rel="alternate" hreflang="tr" href="https://rotawebstudio.com/gizlilik/"/><xhtml:link rel="alternate" hreflang="en" href="https://rotawebstudio.com/en/privacy/"/></url>
 </urlset>
