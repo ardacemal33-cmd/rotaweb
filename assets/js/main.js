@@ -57,6 +57,19 @@
   /* İletişim formu (Web3Forms). JavaScript varsa sayfadan ayrılmadan gönderir;
      yoksa form, action adresine normal şekilde gönderilir. "botcheck" bal küpü
      alanı Web3Forms sunucusunda kontrol edilir: doluysa mesaj reddedilir. */
+  /* Formu dolduran kişiye "Mesajınızı aldık" e-postası (Cloudflare Worker + Resend).
+     Bildirim e-postası Web3Forms'tan gelir; bu çağrı başarısız olsa da form çalışır. */
+  function sendAutoReply(b) {
+    try {
+      fetch("https://rotaweb-mail.ardacemal33.workers.dev", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lang: lang, name: b.name, email: b.email, site_type: b[T.keys[2]], message: b.message, botcheck: "" }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   var form = document.getElementById("contactForm");
   if (form) form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -86,6 +99,7 @@
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
         if (!res.ok || data.success !== true) throw new Error(data.message || res.status);
+        sendAutoReply(body);
         form.reset(); st.className = "form-status ok"; st.textContent = T.ok;
       });
     }).catch(function () {
