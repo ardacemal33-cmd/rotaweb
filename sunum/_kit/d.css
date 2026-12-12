@@ -1,0 +1,43 @@
+/* Düzen D · Sinematik (tam ekran fotoğraf, dar büyük harf, keskin çizgiler) */
+.L-d .nav{background:var(--bg);border-bottom:1px solid var(--line)}
+.L-d .brand .bn{text-transform:uppercase;letter-spacing:.04em;font-size:24px}
+.L-d .menu a{text-transform:uppercase;letter-spacing:.12em;font-size:12.5px}
+.L-d .btn{text-transform:uppercase;letter-spacing:.12em;font-size:13px;border-radius:0}
+.L-d .hero{min-height:min(calc(100vh - 110px),900px);display:flex;align-items:flex-end;color:#fff}
+.L-d .hero-img{position:absolute;inset:0;z-index:0}
+.L-d .hero-img img{position:absolute;inset:-6% 0;height:112%}
+.L-d .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.25) 40%,rgba(0,0,0,.85))}
+.L-d .hero-in{position:static;padding:120px 0 64px}
+.L-d .hero-txt{position:relative;z-index:1}
+.L-d .hero .kicker,.L-d .hero .lead,.L-d .hero .facts span{color:rgba(255,255,255,.78)}
+.L-d .hero h1{font-size:clamp(64px,12vw,200px);line-height:.86;text-transform:uppercase;letter-spacing:-.01em;font-weight:400;margin:24px 0 36px}
+.L-d .hero h1 em{font-style:normal;color:var(--ac)}
+.L-d .hero-txt{display:grid;grid-template-columns:1fr auto;column-gap:60px;align-items:end}
+.L-d .hero-txt .kicker,.L-d .hero-txt h1{grid-column:1/-1}
+.L-d .hero .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.L-d .facts{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.25);padding-top:22px}
+.L-d .facts b{text-transform:uppercase}
+.L-d .marq .track{text-transform:uppercase;font-size:clamp(28px,3.6vw,52px);color:var(--fg)}
+.L-d .head h2,.L-d .about-txt h2,.L-d .f-cta h2,.L-d .page-top h1,.L-d .detail h2{text-transform:uppercase;font-weight:400;letter-spacing:0;line-height:.92}
+.L-d .head h2,.L-d .about-txt h2,.L-d .f-cta h2{font-size:clamp(44px,6.4vw,96px)}
+.L-d .head h2 em,.L-d .about-txt h2 em,.L-d .f-cta h2 em{font-style:normal}
+.L-d .svcs{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--fg)}
+.L-d .svc{padding:40px 40px 44px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:70px 1fr;gap:4px 20px;transition:background .4s,color .4s,padding .4s var(--ease)}
+.L-d .svc:nth-child(even){padding-left:40px;border-left:1px solid var(--line)}
+.L-d .svc .n{grid-row:span 2;font-family:var(--h);font-size:34px;color:var(--ac);line-height:1}
+.L-d .svc h3{text-transform:uppercase;font-size:clamp(28px,2.8vw,42px);font-weight:400;letter-spacing:.01em}
+.L-d .svc .ar{position:absolute;right:24px;top:40px;font-size:22px}
+.L-d .svc:hover{background:var(--fg);color:var(--bg);padding-left:28px}
+.L-d .svc:hover p{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.L-d .svc-cta{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:34px 0;font-family:var(--h);text-transform:uppercase;font-size:clamp(30px,3.6vw,54px);border-bottom:2px solid var(--fg);transition:color .3s,letter-spacing .5s var(--ease)}
+.L-d .svc-cta:hover{color:var(--ac);letter-spacing:.02em}
+.L-d .band figcaption{text-transform:uppercase;font-size:clamp(30px,4.4vw,64px)}
+.L-d .alt{background:var(--bg2)}
+.L-d .step b{font-size:clamp(70px,7vw,110px);color:transparent;-webkit-text-stroke:1.5px var(--ac)}
+.L-d .step h3{text-transform:uppercase;font-family:var(--h);font-size:28px;font-weight:400}
+.L-d .about-img{aspect-ratio:1;filter:grayscale(.2)}
+.L-d .ccard{background:transparent;border-width:0 0 0 2px;border-color:var(--ac)}
+.L-d .ccard strong{text-transform:uppercase;font-weight:400;font-size:30px}
+.L-d .giant{text-transform:uppercase;opacity:1;color:var(--ac);letter-spacing:-.02em;font-size:clamp(70px,17vw,280px)}
+.L-d .faq summary{text-transform:uppercase;font-size:22px}
+@media (max-width:980px){.L-d .svcs{grid-template-columns:1fr}.L-d .svc,.L-d .svc:nth-child(even){padding:32px 0;border-left:0}.L-d .hero-txt{grid-template-columns:1fr}}

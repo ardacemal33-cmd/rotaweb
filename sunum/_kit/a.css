@@ -1,0 +1,24 @@
+/* Düzen A · Editoryal (açık, serif, kemer görsel, numaralı liste) */
+.L-a .nav{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.L-a .menu a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--fg)}
+.L-a .hero{padding:96px 0 80px}
+.L-a .hero-in{display:grid;grid-template-columns:1.35fr .65fr;gap:60px;align-items:end}
+.L-a .hero h1{font-size:clamp(52px,8.6vw,138px);line-height:.92;letter-spacing:-.03em;font-weight:500;margin:28px 0 44px}
+.L-a .hero h1 em{font-style:italic}
+.L-a .hero-img{aspect-ratio:3/4;border-radius:999px 999px 0 0;box-shadow:0 40px 80px -40px rgba(0,0,0,.45);align-self:start;margin-top:40px}
+.L-a .facts{border-top:1px solid var(--fg);padding-top:22px}
+.L-a .svcs{border-top:1px solid var(--fg)}
+.L-a .svc{display:grid;grid-template-columns:120px 1.1fr 1fr 40px;gap:40px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--line);transition:padding .45s var(--ease),background .45s}
+.L-a .svc:hover{background:var(--bg2);padding-inline:20px}
+.L-a .svc .n{font-family:var(--h);font-style:italic;color:var(--mut);font-size:20px}
+.L-a .svc h3{font-size:clamp(28px,3vw,40px)}
+.L-a .svc:hover h3{color:var(--ac)}
+.L-a .svc-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:40px;padding:34px 0;border-bottom:1px solid var(--fg);font-family:var(--h);font-size:clamp(24px,2.6vw,34px);font-style:italic}
+.L-a .svc-cta:hover{color:var(--ac)}
+.L-a .alt{background:var(--fg);color:var(--bg);--mut:color-mix(in srgb,var(--bg) 65%,transparent);--line:color-mix(in srgb,var(--bg) 16%,transparent)}
+.L-a .alt .step{border-top:1px solid var(--line);padding-top:30px}
+.L-a .alt .step b{color:var(--ac2,var(--ac))}
+.L-a .about-img{border-radius:0 170px 0 0}
+.L-a .ccard{background:transparent}
+.L-a .giant{font-style:italic}
+@media (max-width:980px){.L-a .hero-in{grid-template-columns:1fr}.L-a .hero-img{aspect-ratio:4/3;border-radius:200px 200px 0 0;margin-top:0}.L-a .svc{grid-template-columns:1fr;gap:8px}}

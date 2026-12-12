@@ -1,0 +1,60 @@
+use utf8;
+my %alts=('1502672260266-1c1ef2d93688'=>'Aydınlık bir salon','1600585154340-be6161a56a0c'=>'Modern müstakil ev','1600596542815-ffad4c1539a9'=>'Havuzlu modern konut','1564013799919-ab600027ffc6'=>'Bahçeli ev','1512917774080-9991f1c4c750'=>'Lüks konut dış görünüm','1560448204-e02f11c3d0e2'=>'Ferah yaşam alanı','1523217582562-09d0def993a6'=>'Beyaz modern ev','1600047509807-ba8f99d2cdde'=>'Yeni yapılmış konut','1600607687939-ce8a6c25118c'=>'Modern iç mekân');
+my @svcAll=(
+ ['Satılık Konut','Daire ve müstakil evlerde alım–satım danışmanlığı.','Satmak ya da almak istediğiniz konut için ihtiyaç analizi, portföy eşleştirme, yer gösterme ve pazarlık süreçlerinde yanınızdayız.',['İhtiyaca uygun portföy','Yer gösterme ve randevu','Pazarlık ve sözleşme süreci']],
+ ['Kiralık Konut','Kiracı ve mülk sahibi için kiralama süreci.','Mülk sahibi için doğru kiracıyı, kiracı için doğru evi bulmaya odaklanan kiralama hizmeti.',['Kiracı ön görüşmesi','Kira sözleşmesi hazırlığı','Teslim ve demirbaş listesi']],
+ ['Arsa & Tarla','İmarlı arsa ve tarla alım–satımı.','Arsa ve tarla yatırımlarında imar durumu, konum ve ulaşım gibi temel kriterleri birlikte değerlendiriyoruz.',['İmar durumu araştırması','Konum değerlendirmesi','Tapu süreci takibi']],
+ ['Ticari Gayrimenkul','Dükkân, ofis ve depo alım–satım ve kiralama.','İşletmeniz için doğru ticari alanı bulmaya ya da ticari mülkünüzü değerlendirmeye yönelik danışmanlık.',['Dükkân ve mağaza','Ofis ve büro','Depo ve atölye']],
+ ['Fiyat Analizi','Mülkünüz için bölgesel piyasa karşılaştırması.','Benzer ilanlar ve bölgedeki işlemler üzerinden mülkünüz için gerçekçi bir fiyat aralığı belirlemeye yardımcı oluyoruz.',['Bölgesel karşılaştırma','Satış süresi öngörüsü','Fiyat stratejisi']],
+ ['Tapu & Süreç Takibi','Tapu devri ve evrak süreçlerinde rehberlik.','Satış kararından tapu devrine kadar gereken belgeler ve randevular konusunda yol gösteriyoruz.',['Evrak listesi','Tapu randevusu','Devir günü eşlik']]);
+my @steps=(['Tanışma','İhtiyacınızı, bütçenizi ve beklentinizi dinliyoruz.'],['Eşleştirme','Uygun portföyü ya da doğru alıcıyı belirliyoruz.'],['Gösterim','Yerinde görme, pazarlık ve karar süreci.'],['Tapu','Evrak ve tapu devrini birlikte tamamlıyoruz.']);
+my @values=(['Dürüstlük','Mülkün artısını da eksisini de açıkça söylemek.'],['Bölge bilgisi','Kütahya\'nın mahallelerini ve piyasasını yakından tanımak.'],['Takip','Tapu gününe kadar süreci yarım bırakmamak.']);
+sub em{my %o=@_; (my $telh=$o{tel})=~s/[^+\d]//g;
+ return { type=>'RealEstateAgent', telh=>$telh, telNote=>'Portföy ve randevu', waNote=>'Aradığınız mülkü yazın', cta=>'Hemen ara', svcLabel=>'Hizmetler',
+  legal=>'Portföy bilgileri değişkenlik gösterebilir; güncel bilgi için ofisle iletişime geçiniz.',
+  knows=>['Satılık konut','Kiralık konut','Arsa','Ticari gayrimenkul'], facts=>[[$o{area},'Kütahya'],['Satılık','& kiralık'],['Konut','arsa · ticari']],
+  svcs=>\@svcAll, svcP=>'Alırken, satarken ya da kiralarken; sürecin her adımında yanınızdayız.', svcPageH1=>'Alım, satım, <em>kiralama.</em>',
+  svcDesc=>"$o{name} hizmetleri: satılık ve kiralık konut, arsa, ticari gayrimenkul, fiyat analizi ve tapu süreç takibi. Kütahya.",
+  steps=>\@steps, stepsH2=>'Tanışmadan <em>tapuya.</em>', values=>\@values, valuesH2=>'Üç <em>sözümüz.</em>',
+  ctaLine=>'Aradığınız mülkü anlatın, birlikte bulalım.', visitNote=>'Yer gösterme için önceden randevu almanızı öneririz.',
+  faq=>[['Mülkümü satmak için ne yapmalıyım?','Ofisimizi arayın; mülkünüzü yerinde görüp bölgesel fiyat karşılaştırmasıyla birlikte bir satış planı hazırlayalım.'],['Hizmet bedeli nasıl belirlenir?','Hizmet bedeli, işlemin türüne göre yasal düzenlemeler çerçevesinde belirlenir; görüşmede açıkça bilgi verilir.'],['Tapu devri için hangi belgeler gerekir?','Kimlik, tapu bilgileri, güncel değer ve DASK poliçesi gibi belgeler gerekir; süreçte size tam liste verilir.'],['Kiralık ev ararken nelere dikkat etmeliyim?','Bütçe, ulaşım, aidat ve binanın durumu gibi konuları birlikte değerlendiririz.']],
+  alts=>\%alts, %o };
+}
+[
+em(slug=>'enes-emlak',name=>'Enes Emlak',short=>'Enes Emlak',sub=>'Gayrimenkul · Kütahya',ini=>'EE',tel=>'+90 542 312 24 77',telTxt=>'0542 312 24 77',
+  addr=>'Servi Mah. Mithatpaşa Cd. No:11',addrShort=>'Mithatpaşa Cd. No:11',area=>'Servi Mah.',title=>'Enes Emlak | Kütahya Satılık ve Kiralık Ev, Arsa',
+  desc=>'Kütahya Mithatpaşa Caddesi\'nde Enes Emlak: satılık ve kiralık daire, müstakil ev, arsa ve ticari gayrimenkulde alım–satım danışmanlığı.',
+  kicker=>'Kütahya · Mithatpaşa Caddesi', h1=>['Kütahya\'da','yeni adresiniz','burada başlar.'], lead=>'Enes Emlak, Kütahya\'da ev, arsa ve ticari mülk arayanlarla mülk sahiplerini bir araya getirir. Doğru mülkü bulana kadar yanınızdayız.',
+  svcH2=>'Doğru mülk, <em>doğru fiyat.</em>', quote=>'“Bir ev, yalnızca dört duvar değildir.”',
+  aboutH2=>'Mahalleyi bilen <em>bir ofis.</em>', about=>'Enes Emlak, Kütahya Servi Mahallesi\'nde Mithatpaşa Caddesi üzerinde hizmet veren bir gayrimenkul ofisidir.',
+  about2=>'Kütahya\'nın mahallelerini, okullara ve ulaşıma yakınlığını, bölgelerin fiyat aralığını yakından takip ediyoruz. Size uymayan bir mülkü “iyi fırsat” diye sunmayız.',
+  ticks=>['Kütahya\'nın her bölgesinde portföy','Yer gösterme için esnek randevu','Tapu gününe kadar süreç takibi'],
+  aboutPageH1=>'Enes Emlak\'ı <em>tanıyın.</em>', contactH2=>'Mithatpaşa Caddesi\'nde, <em>merkezde.</em>', footH2=>'Aradığınız evi <em>birlikte bulalım.</em>', giant=>'Enes Emlak',
+  photos=>['1600585154340-be6161a56a0c','1502672260266-1c1ef2d93688','1564013799919-ab600027ffc6','1560448204-e02f11c3d0e2'],
+  v=>[{dir=>'sinematik',L=>'d',font=>'anton_space-mono',h=>'Anton',b=>'Space Mono',pal=>{bg=>'#f1ede4',bg2=>'#e5dfd1',fg=>'#1d1a14',mut=>'rgba(29,26,20,.64)',line=>'rgba(29,26,20,.14)',line2=>'rgba(29,26,20,.34)',ac=>'#d0451b',acfg=>'#ffffff',glow=>'rgba(208,69,27,.12)'}},
+      {dir=>'ferah',L=>'c',font=>'outfit',h=>'Outfit',b=>'Outfit',pal=>{bg=>'#f4f6f1',bg2=>'#e4eadc',fg=>'#172317',mut=>'rgba(23,35,23,.64)',line=>'rgba(23,35,23,.1)',line2=>'rgba(23,35,23,.26)',ac=>'#3f7a35',acfg=>'#ffffff',glow=>'rgba(63,122,53,.12)'}}]),
+em(slug=>'oncu-gayrimenkul',name=>'Kütahya Öncü Gayrimenkul Danışmanlığı',short=>'Öncü Gayrimenkul',sub=>'Gayrimenkul Danışmanlığı',ini=>'Ö',tel=>'+90 532 586 47 56',telTxt=>'0532 586 47 56',
+  addr=>'Servi Mah. Bolatbey Sk. No:19/1',addrShort=>'Bolatbey Sk. No:19/1',area=>'Servi Mah.',title=>'Kütahya Öncü Gayrimenkul Danışmanlığı | Satılık, Kiralık, Yatırım',
+  desc=>'Kütahya Öncü Gayrimenkul Danışmanlığı: satılık ve kiralık konut, arsa, ticari gayrimenkul, fiyat analizi ve tapu süreç takibi.',
+  kicker=>'Gayrimenkul Danışmanlığı', h1=>['Gayrimenkulde','bir adım önde','karar verin.'], lead=>'Öncü Gayrimenkul, alım, satım ve kiralama kararlarınızı bölge bilgisi ve piyasa karşılaştırmasıyla destekler.',
+  svcH2=>'Kararınızı <em>veriyle</em> verin.', quote=>'“Doğru zamanda doğru mülk.”',
+  aboutH2=>'Danışmanlık, <em>yalnızca ilan değil.</em>', about=>'Kütahya Öncü Gayrimenkul Danışmanlığı, Servi Mahallesi\'nde Bolatbey Sokak\'ta hizmet verir.',
+  about2=>'Mülkün fiyatını yalnızca hisse göre değil, bölgedeki benzer ilan ve işlemlere göre değerlendiririz. Böylece satış da alış da daha öngörülebilir olur.',
+  ticks=>['Bölgesel fiyat karşılaştırması','Yatırım odaklı danışmanlık','Şeffaf süreç ve bilgilendirme'],
+  aboutPageH1=>'Öncü\'yü <em>tanıyın.</em>', contactH2=>'Bolatbey Sokak\'ta, <em>randevu ile.</em>', footH2=>'Gayrimenkulünüzü <em>konuşalım.</em>', giant=>'Öncü',
+  photos=>['1512917774080-9991f1c4c750','1600607687939-ce8a6c25118c','1600047509807-ba8f99d2cdde','1502672260266-1c1ef2d93688'],
+  v=>[{dir=>'koyu',L=>'b',font=>'bricolage-grotesque_figtree',h=>'Bricolage Grotesque',b=>'Figtree',pal=>{bg=>'#0d0d0b',bg2=>'#181814',fg=>'#f1eee6',mut=>'rgba(241,238,230,.6)',line=>'rgba(241,238,230,.1)',line2=>'rgba(241,238,230,.3)',ac=>'#e2b54a',acfg=>'#16130a',glow=>'rgba(226,181,74,.16)'}},
+      {dir=>'editoryal',L=>'a',font=>'playfair-display_jost',h=>'Playfair Display',b=>'Jost',pal=>{bg=>'#f5f2ec',bg2=>'#ebe5da',fg=>'#1a1d24',mut=>'rgba(26,29,36,.64)',line=>'rgba(26,29,36,.12)',line2=>'rgba(26,29,36,.3)',ac=>'#a3762a',ac2=>'#e8cd8f',acfg=>'#ffffff',glow=>'rgba(163,118,42,.1)'}}]),
+em(slug=>'ozen-gayrimenkul',name=>'Özen Gayrimenkul',short=>'Özen Gayrimenkul',sub=>'Emlak · Kütahya',ini=>'ÖG',tel=>'+90 507 436 15 01',telTxt=>'0507 436 15 01',
+  addr=>'Servi Mah. Sümer Meydanı No:1/I',addrShort=>'Sümer Meydanı No:1/I',area=>'Sümer Meydanı',title=>'Özen Gayrimenkul | Kütahya Emlak Ofisi · Satılık ve Kiralık',
+  desc=>'Kütahya Sümer Meydanı\'nda Özen Gayrimenkul: satılık ve kiralık ev, arsa, ticari mülk, fiyat analizi ve tapu süreç takibi.',
+  kicker=>'Kütahya · Sümer Meydanı', h1=>['Eviniz için','özenle','seçilmiş adres.'], lead=>'Özen Gayrimenkul, Sümer Meydanı\'ndaki ofisinden Kütahya\'nın dört bir yanındaki satılık ve kiralık mülkler için danışmanlık verir.',
+  svcH2=>'Adı gibi <em>özenli.</em>', quote=>'“Yeni bir ev, yeni bir başlangıçtır.”',
+  aboutH2=>'Meydanda, <em>herkese yakın.</em>', about=>'Özen Gayrimenkul, Kütahya Servi Mahallesi\'nde Sümer Meydanı\'nda hizmet veren bir emlak ofisidir.',
+  about2=>'Ofisimize uğrayan herkesi önce dinleriz: kaç oda, hangi semt, ne kadar bütçe? Ardından yalnızca gerçekten uygun olan mülkleri gösteririz.',
+  ticks=>['Şehir merkezinde kolay ulaşılan ofis','İhtiyaca göre seçilmiş portföy','Tapu gününe kadar takip'],
+  aboutPageH1=>'Özen Gayrimenkul\'ü <em>tanıyın.</em>', contactH2=>'Sümer Meydanı\'nda, <em>merkezde.</em>', footH2=>'Yeni adresinizi <em>birlikte bulalım.</em>', giant=>'Özen',
+  photos=>['1564013799919-ab600027ffc6','1560448204-e02f11c3d0e2','1523217582562-09d0def993a6','1600596542815-ffad4c1539a9'],
+  v=>[{dir=>'editoryal',L=>'a',font=>'italiana_work-sans',h=>'Italiana',b=>'Work Sans',pal=>{bg=>'#f3efe7',bg2=>'#e8e1d3',fg=>'#24201a',mut=>'rgba(36,32,26,.64)',line=>'rgba(36,32,26,.12)',line2=>'rgba(36,32,26,.3)',ac=>'#8c5a3c',ac2=>'#e3c3a3',acfg=>'#ffffff',glow=>'rgba(140,90,60,.1)'}},
+      {dir=>'sinematik',L=>'d',font=>'oswald_inter',h=>'Oswald',b=>'Inter',pal=>{bg=>'#101412',bg2=>'#18201c',fg=>'#eef1ea',mut=>'rgba(238,241,234,.6)',line=>'rgba(238,241,234,.12)',line2=>'rgba(238,241,234,.3)',ac=>'#9bcf7a',acfg=>'#0e170a',glow=>'rgba(155,207,122,.14)'}}]),
+];
