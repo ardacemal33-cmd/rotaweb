@@ -65,10 +65,12 @@
     b.addEventListener('pointerleave',function(){b.style.transform='';});
   });
 
-  // Özel imleç
+  // Özel imleç: sadece koyu (L-b) düzende
+  if(d.body.classList.contains("L-b")){
   var cur=d.createElement('div');cur.className='fx-cursor';cur.setAttribute('aria-hidden','true');d.body.appendChild(cur);
   var x=0,y=0,cx=0,cy=0;
   addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;cur.classList.add('on');var t=e.target.closest('a,button,summary');cur.classList.toggle('hover',!!t);});
   d.addEventListener('pointerleave',function(){cur.classList.remove('on');});
   (function loop(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform='translate3d('+cx+'px,'+cy+'px,0)';requestAnimationFrame(loop);})();
+  }
 })();
