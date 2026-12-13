@@ -66,6 +66,7 @@ h1,h2,h3,.giant,.brand .bn{font-family:var(--h),Georgia,serif}
 .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.6))}
 .band figcaption{position:absolute;left:0;right:0;bottom:34px;z-index:1;color:#fff;font-family:var(--h);font-size:clamp(22px,2.8vw,38px);line-height:1.15}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.steps.s3{grid-template-columns:repeat(3,1fr)}
 .step b{display:block;font-family:var(--h);font-size:46px;font-weight:500;color:var(--ac);line-height:1;margin-bottom:22px}
 .step h3{font-size:22px;font-weight:500;margin-bottom:8px}
 .step p{font-size:15px;color:var(--mut)}
@@ -133,7 +134,7 @@ footer{padding:110px 0 36px;border-top:1px solid var(--line);overflow:hidden}
 }
 @media (max-width:600px){
   .nav-cta{display:none}
-  .steps{grid-template-columns:1fr}
+  .steps,.steps.s3{grid-template-columns:1fr}
   .fab{display:inline-flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:40;justify-content:center;box-shadow:0 16px 36px rgba(0,0,0,.35)}
   footer{padding-bottom:110px}
   .facts{gap:24px}
