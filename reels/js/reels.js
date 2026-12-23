@@ -6,7 +6,11 @@ var BASE = "../ornekler/";
   var b = document.body;
   // data-duraklar: "elemanId:Etiket|elemanId:Etiket"
   function duraklar(s) {
-    return (s || "").split("|").filter(Boolean).map(function (x) { var p = x.split(":"); return { id: p[0], ad: p[1] }; });
+    // ilk 3 durak telefonda, sonraki 2 laptopta; sonu "!" olan durakta parmak dokunuşu gösterilir
+    return (s || "").split("|").filter(Boolean).map(function (x) {
+      var p = x.split(":"), ad = p[1] || "", dok = ad.slice(-1) === "!";
+      return { id: p[0], ad: dok ? ad.slice(0, -1) : ad, dokun: dok };
+    });
   }
   var siteler = [
     { yol: b.dataset.site1, ad: b.dataset.ad1, duraklar: duraklar(b.dataset.duraklar1) },
@@ -24,6 +28,12 @@ var BASE = "../ornekler/";
   var guven = document.getElementById("guven");
   var kapanis = document.getElementById("kapanis");
   var btn = document.getElementById("baslat");
+  var hook = document.getElementById("hook");
+  var filigran = document.getElementById("filigran");
+  var ilerleme = document.getElementById("ilerleme");
+  var dokunus = document.getElementById("dokunus");
+  hook.textContent = b.dataset.hook || "";
+  var TOPLAM = 52300; // ilerleme çubuğu süresi (yaklaşık video süresi, ms)
 
   function olcekle() {
     var s = Math.min(innerWidth / 1080, innerHeight / 1920);
@@ -60,20 +70,41 @@ var BASE = "../ornekler/";
     });
   }
   // Dur-kalk tur: her bölüme kay, etiketi göster, bekle
-  async function tur(f, liste, kayMs, durMs) {
+  // Ziyaretçi dokunuyormuş gibi: bölümdeki WhatsApp/randevu düğmesinin üstünde daire + dalga
+  async function dokun(w, el, lap) {
+    var hedef = null;
+    try {
+      var kap = el.closest("section") || w.document;
+      var sec = 'a[href*="wa.me"],a[href*="whatsapp"],a[href^="tel"],button[type="submit"],.btn,.buton,a[class*="btn"]';
+      var adaylar = [].slice.call(kap.querySelectorAll(sec)).concat([].slice.call(w.document.querySelectorAll('a[href*="wa.me"]')));
+      for (var i = 0; i < adaylar.length; i++) {
+        var r = adaylar[i].getBoundingClientRect();
+        if (r.width && r.top > 40 && r.bottom < w.innerHeight - 40) { hedef = r; break; }
+      }
+    } catch (e) {}
+    if (!hedef) return;
+    var z = lap ? .75 : 2.7692, ox = 0, oy = lap ? 548 : -209; // ekranın sahnedeki sol-üst köşesi (içerideyken)
+    dokunus.style.left = Math.round(ox + (hedef.left + hedef.width / 2) * z) + "px";
+    dokunus.style.top = Math.round(oy + (hedef.top + hedef.height / 2) * z) + "px";
+    dokunus.classList.remove("gor"); dokunus.offsetWidth; dokunus.classList.add("gor");
+    await bekle(600);
+  }
+
+  async function tur(f, liste, kayMs, durMs, lap) {
     var w = pencere(f);
     for (var i = 0; i < liste.length; i++) {
-      var hedef = null;
+      var hedef = null, el = null;
       if (w) {
-        var el = w.document.getElementById(liste[i].id);
+        el = w.document.getElementById(liste[i].id);
         var max = w.document.documentElement.scrollHeight - w.innerHeight;
         if (el) hedef = Math.max(0, Math.min(max, Math.round(el.getBoundingClientRect().top + w.scrollY - 40)));
       }
       if (hedef !== null) await kay(w, hedef, kayMs); else await bekle(kayMs);
       etiket.textContent = liste[i].ad; etiket.classList.add("gor");
-      await bekle(durMs);
+      if (liste[i].dokun && el) { await bekle(500); await dokun(w, el, lap); await bekle(durMs - 500); }
+      else await bekle(durMs);
       etiket.classList.remove("gor");
-      await bekle(250);
+      await bekle(150);
     }
   }
 
@@ -88,50 +119,51 @@ var BASE = "../ornekler/";
 
     baslikAd.textContent = s.ad;
     baslik.classList.add("gor");
-    await bekle(700);
-    // telefon dönerek gelir, düzleşir, tam görünür ve durur
-    kam(0, 120, .42, -16, 4, .8); await bekle(900);
-    kam(0, 120, .45, 0, 0, .6); await bekle(1300);
+    // telefon dönerek gelir (başlıkla birlikte), düzleşir, tam görünür
+    kam(0, 120, .42, -16, 4, .6); await bekle(600);
+    kam(0, 120, .45, 0, 0, .4); await bekle(500);
     // içine gir: ekran sahneyi kaplar
     baslik.classList.remove("gor");
-    kam(0, 100, 1, 0, 0, 1.1); await bekle(1150);
+    kam(0, 100, 1, 0, 0, .7); await bekle(750);
     iceride(true, 100, false);
-    await bekle(300);
-    await tur(telF, s.duraklar, 1200, 2000);
-    await kay(pencere(telF) || { scrollY: 0, scrollTo: function () {} }, 0, 900);
+    await tur(telF, s.duraklar.slice(0, 3), 1000, 1600, false);
     // geri çık ve flip → laptop
     iceride(false, 100, false); kamera.offsetWidth;
-    kam(0, 120, .45, -10, 0, .9); await bekle(950);
-    kam(0, 120, .82, 180, 0, .8); await bekle(850);
-    await bekle(1200); // laptop tam görünür
+    kam(0, 120, .45, -10, 0, .5); await bekle(550);
+    kam(0, 120, .82, 180, 0, .6); await bekle(950); // dönüş + kısa duruş
     // laptop ekranının içine gir
-    kam(0, 121, 1, 180, 0, 1.1); await bekle(1150);
+    kam(0, 121, 1, 180, 0, .7); await bekle(750);
     iceride(true, 121, true);
-    await bekle(300);
-    await tur(lapF, s.duraklar.slice(1, 3), 1200, 2000);
+    await tur(lapF, s.duraklar.slice(3, 5), 1000, 1600, true);
     iceride(false, 121, true); kamera.offsetWidth;
-    kam(0, 120, .8, 180, 0, .8); await bekle(800);
+    kam(0, 120, .8, 180, 0, .5); await bekle(500);
   }
 
   async function oynat() {
+    ilerleme.style.transitionDuration = TOPLAM + "ms";
+    ilerleme.classList.add("gor");
     yukle(0);
-    await bekle(500);
+    // açılış cümlesi (hook)
+    hook.classList.add("gor"); await bekle(2000);
+    hook.classList.remove("gor"); await bekle(300);
     await siteAkisi(0);
-    kam(-1400, 120, .8, 180, 0, .7);   // ikinci siteye yana geçiş
+    kam(-1400, 120, .8, 180, 0, .6);   // ikinci siteye yana geçiş
     yukle(1);
-    await bekle(900);
+    await bekle(700);
     await siteAkisi(1);
-    kam(1400, 120, .8, 180, 0, .7); await bekle(700);
-    // avantaj kartları
-    for (var k = 0; k < kartlar.length; k++) { kartlar[k].classList.add("gor"); await bekle(900); }
-    await bekle(1000);
+    kam(1400, 120, .8, 180, 0, .6); await bekle(600);
+    // avantaj kartları: tek ekranda birlikte
+    for (var k = 0; k < kartlar.length; k++) kartlar[k].classList.add("gor");
+    await bekle(3000);
     for (k = 0; k < kartlar.length; k++) kartlar[k].classList.remove("gor");
-    await bekle(600);
-    // güven sahnesi (okunsun diye sabit kalır)
-    guven.classList.add("gor"); await bekle(5000);
-    guven.classList.remove("gor"); await bekle(900);
-    // kapanış: logo + örnekler + iletişim (kalır)
-    kapanis.classList.add("gor");
+    await bekle(400);
+    // güven sahnesi
+    guven.classList.add("gor"); await bekle(4000);
+    guven.classList.remove("gor"); await bekle(600);
+    // kapanış: logo + örnekler + iletişim
+    filigran.classList.add("gizli");
+    kapanis.classList.add("gor"); await bekle(4000);
+    ilerleme.style.transitionDuration = ".3s"; ilerleme.classList.add("bitti");
   }
 
   btn.addEventListener("click", function () {

@@ -83,6 +83,28 @@ body.idx{overflow:auto;background:var(--renk-koyu)}
 .kapanis h2{font-family:var(--font-baslik);font-weight:700;letter-spacing:-2px}
 .kapanis .alan,.kapanis .dm,#baslat{font-family:var(--font-metin)}
 .liste h1,.liste h2{font-family:var(--font-baslik)}
+/* açılış cümlesi */
+.hook{position:absolute;left:90px;right:90px;top:560px;z-index:6;font-family:var(--font-baslik);font-weight:700;font-size:112px;line-height:1.05;
+  letter-spacing:-3px;opacity:0;transform:translateY(30px) scale(.98);transition:opacity .5s ease,transform .5s ease}
+.hook.gor{opacity:1;transform:none}
+/* filigran */
+.filigran{position:absolute;right:48px;top:48px;z-index:8;font:700 30px var(--font-metin);color:#fff;opacity:.45;letter-spacing:.5px;
+  padding:10px 22px;border-radius:30px;background:rgba(0,0,0,.25);transition:opacity .5s ease}
+body:not(.basladi) .filigran{opacity:0}
+.filigran.gizli{opacity:0!important}
+/* ilerleme çubuğu */
+.ilerleme{position:absolute;left:0;bottom:0;width:100%;height:2px;z-index:9;background:var(--renk-vurgu);transform:scaleX(0);transform-origin:0 50%;transition:transform linear}
+.ilerleme.gor{transform:scaleX(1)}
+.ilerleme.bitti{opacity:0;transition:opacity .3s ease}
+/* parmak dokunuşu */
+.dokunus{position:absolute;z-index:7;width:0;height:0;pointer-events:none}
+.dokunus::before,.dokunus::after{content:"";position:absolute;left:-45px;top:-45px;width:90px;height:90px;border-radius:50%;opacity:0}
+.dokunus::before{background:rgba(255,255,255,.75);box-shadow:0 0 0 4px rgba(0,0,0,.15)}
+.dokunus::after{border:5px solid rgba(255,255,255,.9)}
+.dokunus.gor::before{animation:bas .9s ease forwards}
+.dokunus.gor::after{animation:dalga .9s ease-out .25s forwards}
+@keyframes bas{0%{opacity:0;transform:scale(1.4)}30%{opacity:1;transform:scale(.85)}70%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1)}}
+@keyframes dalga{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
 /* güven sahnesi */
 .guven{position:absolute;left:100px;right:100px;top:420px;z-index:4;opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
 .guven.gor{opacity:1;transform:none}
