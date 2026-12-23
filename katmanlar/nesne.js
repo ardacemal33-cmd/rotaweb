@@ -1,8 +1,8 @@
 // Ortak 3D parçalar. Her nesne yaklaşık 1 birim boyunda, tabanı y=0.
 const Nesne = (() => {
   const T = THREE, PI = Math.PI;
-  const mat = (color, rough = .32, extra) => new T.MeshPhysicalMaterial({ color, roughness: rough, metalness: 0, clearcoat: .5, clearcoatRoughness: .25, ...extra });
-  const metal = (color, rough = .22) => new T.MeshPhysicalMaterial({ color, metalness: 1, roughness: rough });
+  const mat = (color, rough = .32, extra) => { if (Kit.hafif) { const { clearcoat, ...e } = extra || {}; return new T.MeshStandardMaterial({ color, roughness: rough, metalness: 0, ...e }); } return new T.MeshPhysicalMaterial({ color, roughness: rough, metalness: 0, clearcoat: .5, clearcoatRoughness: .25, ...extra }); };
+  const metal = (color, rough = .22) => new T.MeshStandardMaterial({ color, metalness: 1, roughness: rough });
   const add = (g, geo, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
   const rr = (w, h, r) => { const s = new T.Shape(), x = -w / 2, y = -h / 2; r = Math.min(r, w / 2 - .001, h / 2 - .001);
     s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, PI / 2);

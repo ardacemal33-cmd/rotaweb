@@ -31,14 +31,14 @@ const api = typeof THREE === 'object' ? Kit.start({ canvas: $('stage'), fov: 28,
 if (api) {
   const T = THREE, { scene, camera, drag } = api, { mat, add, kutu, al, sil } = Nesne, F = '"Space Grotesk", sans-serif', I = 'Inter, sans-serif';
   const site = new T.Group(); scene.add(site);
-  const W = 8, H = 5.2, CW = 1600, CH = 1040;
+  const W = 8, H = 5.2, CW = 1600, CH = 1040, OLC = Kit.hafif ? .7 : 1;
   const ink = mat('#17171f', .4), beyaz = mat('#ffffff', .3);
   // Bir katman: saydam plaka, üstünde çizim.
   const kat = [];
-  const duzlem = (w, h, cw, ch) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; const x = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true;
+  const duzlem = (w, h, cw, ch) => { const c = document.createElement('canvas'); c.width = cw * OLC; c.height = ch * OLC; const x = c.getContext('2d'); x.scale(OLC, OLC); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = Kit.hafif ? 4 : 8; t.generateMipmaps = true;
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false, depthWrite: false })); m.userData = { x, t, cw, ch }; return m; };
   const katman = (z, e) => { const g = new T.Group(); g.userData = { z, e }; site.add(g); kat.push(g);
-    const pl = new T.Mesh(kutu(W, H, .05, .28, .02), new T.MeshPhysicalMaterial({ color: '#ff9a7d', transparent: true, opacity: 0, roughness: .08, clearcoat: 1, depthWrite: false })); pl.position.z = -.035; g.add(pl); g.userData.pl = pl;
+    const pl = new T.Mesh(kutu(W, H, .05, .28, .02), Kit.hafif ? new T.MeshStandardMaterial({ color: '#ff9a7d', transparent: true, opacity: 0, roughness: .08, depthWrite: false }) : new T.MeshPhysicalMaterial({ color: '#ff9a7d', transparent: true, opacity: 0, roughness: .08, clearcoat: 1, depthWrite: false })); pl.position.z = -.035; g.add(pl); g.userData.pl = pl;
     const d = duzlem(W, H, CW, CH); g.add(d); g.userData.d = d; return g; };
   const govde = new T.Group(); site.add(govde); add(govde, kutu(W + .3, H + .3, .34, .42, .09), ink, 0, 0, -.22); 
   const zemin = katman(0, 0), alan = katman(.02, 1.45), yazi = katman(.04, 3.0), dugme = katman(.06, 4.5);
@@ -53,14 +53,14 @@ if (api) {
   const tel = new T.Group(); scene.add(tel); add(tel, kutu(2.5, 5, .3, .45, .09), ink); const telE = duzlem(2.24, 4.74, 720, 1524); telE.position.z = .156; tel.add(telE);
   const telN = new T.Group(); tel.add(telN); const telNes = {}; for (const k in IS_) { const g = new T.Group(), o = al(IS_[k].n); o.position.y = -.5; g.add(o); g.scale.setScalar(IS_[k].o * .72); g.rotation.set(...IS_[k].r); telN.add(g); telNes[k] = g; }
 
-  const isik = new T.DirectionalLight('#fff', 2); isik.position.set(-4, 6, 14); isik.castShadow = true; isik.shadow.mapSize.set(2048, 2048); Object.assign(isik.shadow.camera, { left: -8, right: 8, top: 7, bottom: -7, far: 40 }); isik.shadow.normalBias = .03; isik.shadow.radius = 6; scene.add(isik);
+  const isik = new T.DirectionalLight('#fff', 2); isik.position.set(-4, 6, 14); isik.castShadow = true; isik.shadow.mapSize.setScalar(Kit.hafif ? 1024 : 2048); Object.assign(isik.shadow.camera, { left: -8, right: 8, top: 7, bottom: -7, far: 40 }); isik.shadow.normalBias = .03; isik.shadow.radius = 6; scene.add(isik);
   // Nesnenin gölgesi görsel alanının üstüne düşsün.
   const golge = new T.Mesh(new T.PlaneGeometry(W, H), new T.ShadowMaterial({ opacity: .15, depthWrite: false })); golge.receiveShadow = true; golge.position.z = .01; alan.add(golge);
 
   const kut = (x, c, a, b, w, h, r = 24) => { x.fillStyle = c; x.beginPath(); x.roundRect(a, b, w, h, r); x.fill(); };
   const yaz = (x, s, f, c, a, b, al = 'left') => { x.font = f; x.fillStyle = c; x.textAlign = al; x.fillText(s, a, b); };
   paint = () => {
-    const s = IS_[state.is], [, , z, f, k] = RENK[state.renk], ciz = (g, fn) => { const { x, t, cw, ch } = (g.userData.d || g).userData; x.clearRect(0, 0, cw, ch); fn(x); t.needsUpdate = true; };
+    const s = IS_[state.is], [, , z, f, k] = RENK[state.renk], ciz = (g, fn) => { const { x, t, cw, ch } = (g.userData.d || g).userData; x.clearRect(0, 0, cw, ch); fn(x); t.needsUpdate = true; api.renderer.initTexture(t); };
     ciz(zemin, x => { kut(x, z, 0, 0, CW, CH, 54); });
     ciz(alan, x => { kut(x, f, 860, 130, 670, 520, 44); for (let i = 0; i < 3; i++) kut(x, '#fff', 70 + i * 495, 730, 470, 240, 34); for (let i = 0; i < 3; i++) kut(x, f + '55', 100 + i * 495, 760, 150, 180, 24); });
     ciz(yazi, x => { yaz(x, s.marka, `700 42px ${F}`, k, 70, 92); s.menu.forEach((m, i) => yaz(x, m, `500 28px ${I}`, k, 700 + i * 165, 90)); s.h.forEach((m, i) => yaz(x, m, `700 92px ${F}`, k, 66, 270 + i * 98)); s.p.forEach((m, i) => yaz(x, m, `400 33px ${I}`, '#4a4a57', 70, 455 + i * 48));

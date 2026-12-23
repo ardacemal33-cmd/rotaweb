@@ -5,6 +5,8 @@ const Kit = (() => {
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = t => t * t * (3 - 2 * t);
   const mobile = () => innerWidth < 820;
+  // Telefon ve tablette daha hafif malzeme, gölge ve çözünürlük.
+  const hafif = innerWidth < 820 || matchMedia('(pointer: coarse)').matches;
 
   function start({ canvas, panels, fov = 30, exposure = 1, tone, shadows = false }) {
     let renderer;
@@ -14,16 +16,17 @@ const Kit = (() => {
     renderer.toneMapping = tone || THREE.LinearToneMapping;
     renderer.toneMappingExposure = exposure;
     renderer.localClippingEnabled = true;
-    if (shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
+    if (shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = hafif ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; }
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 400);
     if (panels) scene.environment = studio(renderer, panels);
 
-    let w = 0, h = 0, ratio = Math.min(devicePixelRatio || 1, mobile() ? 1.75 : 2);
+    let w = 0, h = 0, ratio = Math.min(devicePixelRatio || 1, hafif ? 1.5 : 2), ciz = null;
     const resize = () => {
       w = canvas.clientWidth; h = canvas.clientHeight;
       renderer.setPixelRatio(ratio); renderer.setSize(w, h, false);
       camera.aspect = w / h; camera.updateProjectionMatrix();
+      ciz?.(); // boyut değişince tuval silinir; boş kare görünmesin
     };
     new ResizeObserver(resize).observe(canvas); resize();
     // Nesneyi ekranın bir yanına kaydırır, perspektifi bozmaz.
@@ -31,9 +34,12 @@ const Kit = (() => {
 
     const sections = [...document.querySelectorAll('[data-scene]')];
     let pos = 0;
+    // Bölüm ölçüleri her karede değil, yalnızca sayfa boyu değişince okunur.
+    let c = [], son = 0;
+    const olc = () => { c = sections.map(s => s.offsetTop + s.offsetHeight / 2); const s = sections[sections.length - 1]; son = s.offsetTop + s.offsetHeight; };
+    new ResizeObserver(olc).observe(document.body); olc();
     const target = () => {
-      const mid = scrollY + innerHeight / 2;
-      const c = sections.map(s => s.offsetTop + s.offsetHeight / 2);
+      const mid = scrollY + h / 2;
       if (mid <= c[0]) return 0;
       for (let i = 0; i < c.length - 1; i++) if (mid < c[i + 1]) return i + (mid - c[i]) / (c[i + 1] - c[i]);
       return c.length - 1;
@@ -62,7 +68,7 @@ const Kit = (() => {
       const loop = now => {
         requestAnimationFrame(loop);
         if (window.__hold) return;
-        if (sections[sections.length - 1].getBoundingClientRect().bottom < -50) { last = now; return; }
+        if (son - scrollY < -50) { last = now; return; }
         const dt = Math.min(0.05, (now - last) / 1000), raw = now - last; last = now;
         const goal = target();
         pos = reduce ? goal : lerp(pos, goal, 1 - Math.exp(-dt * 7));
@@ -76,8 +82,14 @@ const Kit = (() => {
         frame({ t: now / 1000, dt, p: pos });
         renderer.render(scene, camera);
         // Zayıf cihazlarda çözünürlüğü düşür.
-        if (++frames > 30 && raw < 500) { slow = lerp(slow, raw, 0.05); if (slow > 30 && ratio > 0.9) { ratio *= 0.8; slow = 16; frames = 0; resize(); } }
+        if (++frames > 30 && raw < 500) { slow = lerp(slow, raw, 0.05); if (slow > (hafif ? 22 : 30) && ratio > (hafif ? 1.1 : 0.9)) { ratio *= 0.8; slow = 16; frames = 0; resize(); } }
       };
+      // Her şeyi bir kez görünür çiz: ilk kez görünen parça kaydırırken yüklenip takılmasın.
+      const gizli = [], kirp = [];
+      scene.traverse(o => { if (!o.visible) { gizli.push(o); o.visible = true; } if (o.frustumCulled) { kirp.push(o); o.frustumCulled = false; } });
+      renderer.render(scene, camera);
+      for (const o of gizli) o.visible = false; for (const o of kirp) o.frustumCulled = true;
+      ciz = () => renderer.render(scene, camera);
       pos = target(); requestAnimationFrame(loop);
       document.documentElement.classList.add('ready');
     };
@@ -132,5 +144,5 @@ const Kit = (() => {
   });
   const mark = (root, val) => root.querySelectorAll('button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === String(val)));
 
-  return { reduce, clamp, lerp, ease, mobile, start, track, canvasTexture, pin, keep, choose, mark };
+  return { reduce, hafif, clamp, lerp, ease, mobile, start, track, canvasTexture, pin, keep, choose, mark };
 })();
