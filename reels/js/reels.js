@@ -172,4 +172,5 @@ var BASE = "../ornekler/";
     b.classList.add("basladi"); document.documentElement.style.cursor = "none"; oynat();
   });
   addEventListener("keydown", function (e) { if ((e.key === " " || e.key === "Enter") && document.body.contains(btn)) { e.preventDefault(); btn.click(); } });
+  if (/[?&]oto=1/.test(location.search)) setTimeout(function () { if (document.body.contains(btn)) btn.click(); }, 4000);
 })();
