@@ -24,13 +24,19 @@
   if (year) year.textContent = new Date().getFullYear();
 
   var header = document.querySelector("header");
-  addEventListener("scroll", function () { header.classList.toggle("scrolled", scrollY > 10); });
+  if (header) addEventListener("scroll", function () { header.classList.toggle("scrolled", scrollY > 10); });
 
   var toggle = document.getElementById("menuToggle");
   var links = document.getElementById("navLinks");
+  if (toggle && links) {
   toggle.addEventListener("click", function () { links.classList.toggle("open"); });
   links.querySelectorAll("a").forEach(function (a) {
     a.addEventListener("click", function () { links.classList.remove("open"); });
+  });
+  }
+
+  document.querySelectorAll("details.mob a").forEach(function (a) {
+    a.addEventListener("click", function () { a.closest("details").open = false; });
   });
 
   var io = new IntersectionObserver(function (entries) {
