@@ -1,4 +1,5 @@
 /* Rotaweb Reels — 3D cihaz animasyonu. Kütüphane yok. */
+try { localStorage.setItem("cerez-tercih", "red"); } catch (e) {}
 // Siteler nereden yüklensin? Yayında: "../ornekler/". Yerelde test için burayı değiştir.
 var BASE = "../ornekler/";
 
