@@ -10,6 +10,17 @@ const IS_ = {
 };
 // Renk: ad, sayfa zemini, sitenin zemini, görsel alanı, düğme
 const RENK = { mercan: ['Mercan', '#ffe6db', '#ffffff', '#ff6136', '#14141a'], gok: ['Gök', '#e3efff', '#ffffff', '#2f7dff', '#14141a'], sari: ['Sarı', '#fff1c9', '#ffffff', '#ffb400', '#14141a'], lila: ['Lila', '#ece5ff', '#ffffff', '#7a55ff', '#14141a'] };
+if (EN) {
+  const c = {
+    kafe: ['Café', 'Corner Coffee', ['Menu', 'Visit', 'Gallery'], ['Freshly ground,', 'served warm'], ['We roast our coffee every morning.', 'Book a table and follow the aroma.'], 'Book a table', ['Coffee', 'Desserts', 'Breakfast']],
+    kuafor: ['Barber', 'Sharp Cuts', ['Services', 'Team', 'Gallery'], ['Skip the queue,', 'pick your time'], ['Book your cut, shave or care', 'from your phone in two minutes.'], 'Book now', ['Haircut', 'Beard', 'Care']],
+    avukat: ['Lawyer', 'Akın Law', ['Practice', 'Team', 'Articles'], ['A team that', 'knows your rights'], ['We listen to your case and explain', 'your options in plain words.'], 'Get in touch', ['Family law', 'Labour law', 'Criminal law']],
+    emlak: ['Real estate', 'Harbour Homes', ['Buy', 'Rent', 'Team'], ['The key to your', 'new home'], ['Pick your area, set your budget,', 'see the homes that fit you.'], 'See listings', ['For sale', 'For rent', 'Land']],
+    spor: ['Gym', 'Tempo Gym', ['Classes', 'Join', 'Team'], ['Start today,', 'feel it tomorrow'], ['Choose a trial class and let', 'your trainer meet you there.'], 'Pick a class', ['Weights', 'Classes', 'Pilates']],
+  };
+  for (const i in c) [IS_[i].ad, IS_[i].marka, IS_[i].menu, IS_[i].h, IS_[i].p, IS_[i].cta, IS_[i].k] = c[i];
+  RENK.mercan[0] = 'Coral'; RENK.gok[0] = 'Sky'; RENK.sari[0] = 'Yellow'; RENK.lila[0] = 'Lilac';
+}
 const state = { is: 'kafe', renk: 'mercan' };
 $('is_').innerHTML = Object.entries(IS_).map(([k, v]) => `<button type="button" data-v="${k}">${v.ad}</button>`).join('');
 $('renk').innerHTML = Object.entries(RENK).map(([k, v]) => `<button type="button" data-v="${k}" style="--c:${v[3]}">${v[0]}</button>`).join('');
@@ -33,7 +44,7 @@ if (api) {
   const zemin = katman(0, 0), alan = katman(.02, 1.45), yazi = katman(.04, 3.0), dugme = katman(.06, 4.5);
   // Arka yüz: kod
   const kod = duzlem(W - .2, H - .2, CW, CH); kod.rotation.y = Math.PI; kod.position.z = -.4; govde.add(kod);
-  { const { x, t } = kod.userData, L = [['<main', ' class="kahve"', '>'], ['  <h1>', 'Taze çekilmiş, sıcak servis', '</h1>'], ['  <img', ' src="fincan.webp" loading="lazy"', '>'], ['  <a', ' href="/masa-ayir"', '>Masa ayır</a>'], ['</main>', '', ''], ['', '', ''], ['h1', ' { font: 700 72px "Space Grotesk" }', ''], ['@media', ' (max-width: 600px)', ' {'], ['  .kartlar', ' { grid-template-columns: 1fr }', ''], ['}', '', '']];
+  { const { x, t } = kod.userData, L = [['<main', EN ? ' class="coffee"' : ' class="kahve"', '>'], ['  <h1>', IS_.kafe.h.join(' '), '</h1>'], ['  <img', EN ? ' src="cup.webp" loading="lazy"' : ' src="fincan.webp" loading="lazy"', '>'], ['  <a', EN ? ' href="/book"' : ' href="/masa-ayir"', '>' + IS_.kafe.cta + '</a>'], ['</main>', '', ''], ['', '', ''], ['h1', ' { font: 700 72px "Space Grotesk" }', ''], ['@media', ' (max-width: 600px)', ' {'], [EN ? '  .cards' : '  .kartlar', ' { grid-template-columns: 1fr }', ''], ['}', '', '']];
     L.forEach(([a, b, c], i) => { const y = 130 + i * 86; x.font = '500 40px ui-monospace, Menlo, Consolas, monospace'; x.fillStyle = '#6d6d80'; x.fillText(String(i + 1).padStart(2), 60, y); let X = 160; for (const [s, r] of [[a, '#c9f24d'], [b, '#ffffff'], [c, '#ff9a7d']]) { x.fillStyle = r; x.fillText(s, X, y); X += x.measureText(s).width; } }); t.needsUpdate = true; }
   // Siteden taşan nesne
   const yuva = new T.Group(); site.add(yuva); const nesneler = {};
@@ -61,7 +72,7 @@ if (api) {
   document.fonts?.load(`700 40px ${F}`).then(() => document.fonts.ready).then(() => paint());
   Promise.all([document.fonts?.load(`400 30px ${I}`, 'ğışİ'), document.fonts?.load(`600 30px ${I}`, 'ğışİ'), document.fonts?.load(`700 30px ${F}`, 'ğışİ')]).then(() => paint());
 
-  const pins = [['Zemin', zemin], ['Görseller', alan], ['Yazılar', yazi], ['Düğmeler', dugme]].map(([n, o], i) => { const e = document.createElement('span'), b = document.createElement('b'); b.textContent = n; e.append(b); $('pins').append(e); return [e, o, new T.Vector3(-W / 2 + .5, H / 2, 0)]; });
+  const pins = [[EN ? 'Base' : 'Zemin', zemin], [EN ? 'Images' : 'Görseller', alan], [EN ? 'Text' : 'Yazılar', yazi], [EN ? 'Buttons' : 'Düğmeler', dugme]].map(([n, o], i) => { const e = document.createElement('span'), b = document.createElement('b'); b.textContent = n; e.append(b); $('pins').append(e); return [e, o, new T.Vector3(-W / 2 + .5, H / 2, 0)]; });
   // e: katman açıklığı · m: telefonun gelişi
   const genis = [
     { x: .21, y: 0, rx: .06, ry: -.42, d: 21, e: .12, m: 0, cx: 0 },
@@ -93,8 +104,8 @@ const apply = () => {
   if (!IS_[state.is]) state.is = 'kafe'; if (!RENK[state.renk]) state.renk = 'mercan';
   Kit.mark($('is_'), state.is); Kit.mark($('renk'), state.renk);
   document.documentElement.style.setProperty('--bg', RENK[state.renk][1]);
-  const s = `${IS_[state.is].ad} sitesi, ${RENK[state.renk][0].toLocaleLowerCase('tr')} renk`; $('ozet').textContent = s;
-  $('gonder').href = WA(`Merhaba Arda, sitende şunu seçtim: ${s}. Benim için de yapar mısın?`); paint();
+  const s = EN ? `${IS_[state.is].ad} website in ${RENK[state.renk][0].toLowerCase()}` : `${IS_[state.is].ad} sitesi, ${RENK[state.renk][0].toLocaleLowerCase('tr')} renk`; $('ozet').textContent = s;
+  $('gonder').href = WA(EN ? `Hi Arda, I picked this on your website: ${s}. Can you make one for me?` : `Merhaba Arda, sitende şunu seçtim: ${s}. Benim için de yapar mısın?`); paint();
 };
 Kit.choose($('is_'), state, 'is', apply); Kit.choose($('renk'), state, 'renk', apply);
 Kit.keep(state, apply);
