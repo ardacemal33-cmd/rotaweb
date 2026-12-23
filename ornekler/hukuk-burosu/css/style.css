@@ -241,8 +241,8 @@ em{font-style:italic;color:var(--renk-vurgu)}
 /* Kaydırma animasyonları */
 .js .gor{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .gor.ici{opacity:1;transform:none}
-.js .maske{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease)}
-.js .maske.ici{clip-path:inset(0 0 0 0)}
+.js .maske>*{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease)}
+.js .maske.ici>*{clip-path:inset(0 0 0 0)}
 .js .gecikme1{transition-delay:.1s}.js .gecikme2{transition-delay:.2s}.js .gecikme3{transition-delay:.3s}
 @keyframes don{to{transform:rotate(360deg)}}
 
@@ -285,5 +285,5 @@ em{font-style:italic;color:var(--renk-vurgu)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .gor,.js .maske{opacity:1;transform:none;clip-path:none}
+  .js .gor,.js .maske>*{opacity:1;transform:none;clip-path:none}
 }

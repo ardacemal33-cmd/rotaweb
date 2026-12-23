@@ -200,7 +200,7 @@ em{font-style:italic;color:var(--renk-vurgu)}
 .gece .etiket b{color:var(--renk-parlak)}
 .gece em{color:var(--renk-parlak)}
 .dev-baslik{font-family:var(--f-baslik);font-size:clamp(96px,22vw,340px);line-height:.8;letter-spacing:-.05em;margin:0 0 clamp(40px,6vw,80px) -.04em;white-space:nowrap}
-.dev-baslik span{display:inline-block;background:linear-gradient(100deg,var(--renk-acik) 30%,var(--renk-parlak) 50%,var(--renk-acik) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:parilti 6s linear infinite}
+.dev-baslik span{display:inline-block;padding:.08em .06em .26em 0;margin-bottom:-.26em;background:linear-gradient(100deg,var(--renk-acik) 30%,var(--renk-parlak) 50%,var(--renk-acik) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:parilti 6s linear infinite}
 @keyframes parilti{from{background-position:100% 0}to{background-position:-150% 0}}
 .hijyen-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
 .hijyen-metin{grid-column:1/6}
@@ -231,8 +231,8 @@ em{font-style:italic;color:var(--renk-vurgu)}
 .mozaik .m5{grid-column:9/13;grid-row:span 1;background:var(--renk-vurgu);color:#fff;display:flex;align-items:center;padding:24px 28px;font-family:var(--f-baslik);font-size:clamp(20px,1.8vw,28px);line-height:1.2}
 
 /* Maske açılması */
-.maske{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease)}
-.maske.gorunur{clip-path:inset(0 0 0 0)}
+.maske>*{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease)}
+.maske.gorunur>*{clip-path:inset(0 0 0 0)}
 
 /* Acil */
 .acil{background:var(--renk-zemin);padding:0 0 clamp(80px,10vw,140px)}
@@ -292,6 +292,7 @@ em{font-style:italic;color:var(--renk-vurgu)}
 .kirinti a:hover{color:var(--renk-vurgu)}
 
 /* Tedaviler sayfası */
+.grup-grid>*{min-width:0}
 .grup-grid{display:grid;grid-template-columns:3fr 9fr;gap:clamp(32px,5vw,80px);align-items:start}
 .grup-nav{position:sticky;top:110px}
 .grup-nav ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--cizgi)}
@@ -425,7 +426,7 @@ em{font-style:italic;color:var(--renk-vurgu)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{opacity:1;transform:none}
-  .maske{clip-path:none}
+  .maske>*{clip-path:none}
   .manifesto-metin .buyuk .k{opacity:1}
   .adim-no{color:var(--renk-murekkep)}
   .adim::before{transform:scaleX(1)}

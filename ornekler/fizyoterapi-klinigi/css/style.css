@@ -121,9 +121,9 @@ em{font-style:italic;font-weight:400}
 .gor{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .gor.var{opacity:1;transform:none}
 .gor[data-gecikme="1"]{transition-delay:.08s}.gor[data-gecikme="2"]{transition-delay:.16s}.gor[data-gecikme="3"]{transition-delay:.24s}.gor[data-gecikme="4"]{transition-delay:.32s}
-.maske{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease)}
-.maske.var{clip-path:inset(0 0 0 0)}
-.maske img{transform:scale(1.15);transition:transform 1.6s var(--ease)}
+.maske>*{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease)}
+.maske.var>*{clip-path:inset(0 0 0 0)}
+.maske img{transform:scale(1.15);transition:transform 1.6s var(--ease),clip-path 1.2s var(--ease)}
 .maske.var img{transform:scale(1)}
 
 /* Nereniz ağrıyor */
@@ -447,7 +447,7 @@ details[open] .cevap{animation:belir .5s var(--ease)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .satir>span,.belir{transform:none;opacity:1;animation:none}
   .gor{opacity:1;transform:none}
-  .maske{clip-path:none}
+  .maske>*{clip-path:none}
   .maske img,.acilis-foto img{transform:none}
   .ciz{stroke-dashoffset:0;animation:none}
   .aci-kol{animation:none}
